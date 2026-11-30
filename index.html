@@ -215,6 +215,61 @@
       body { background: #fff; }
       header.hero { border-bottom-color: #000; }
     }
+    /* ---- Paywall / full unlock ---- */
+    .paywall {
+      margin-top: 14px;
+      background: linear-gradient(180deg, #fff6e2, #fbefd4);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 18px 20px;
+      text-align: left;
+    }
+    .paywall h3 { margin: 0 0 8px; font-size: 1.25rem; color: var(--barn-dark); }
+    .paywall p { margin: 0 0 14px !important; font-size: 1rem !important; color: var(--ink) !important; }
+    .paywall .pw-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pw-btn {
+      display: inline-block; font: inherit; font-size: 1.05rem; font-weight: 700;
+      padding: 12px 20px; min-height: 48px; border-radius: 8px; cursor: pointer;
+      text-decoration: none; text-align: center; border: 2px solid var(--barn);
+    }
+    .pw-btn.primary { background: var(--barn); color: #fff; }
+    .pw-btn.primary:hover { background: var(--barn-dark); }
+    .pw-btn.secondary { background: #fff; color: var(--barn-dark); }
+    .pw-code { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .pw-code[hidden] { display: none; }
+    .pw-code input {
+      flex: 1 1 220px; font: inherit; font-size: 1.05rem; padding: 11px 12px; min-height: 48px;
+      border: 1px solid var(--line); border-radius: 8px; background: #fff; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .pw-msg { flex-basis: 100%; margin: 0; font-weight: 700; font-size: 0.95rem; }
+    .pw-msg.bad { color: var(--barn); }
+    .pw-msg.good { color: var(--green); }
+    .locked-preview {
+      position: relative; max-height: 170px; overflow: hidden;
+      filter: blur(3px) grayscale(0.4); opacity: 0.6; pointer-events: none; user-select: none;
+    }
+    .unlock-banner {
+      background: #e7f0dc; border: 2px solid var(--green); color: var(--green-dark);
+      border-radius: 10px; padding: 14px 18px; margin-bottom: 18px; font-size: 1.02rem;
+      display: flex; gap: 12px; align-items: flex-start; justify-content: space-between;
+    }
+    .unlock-banner.bad { background: #f8e3dc; border-color: var(--barn); color: var(--barn-dark); }
+    .unlock-banner[hidden] { display: none; }
+    .unlock-banner code { font-size: 1.1rem; font-weight: 700; background: #fff; padding: 2px 8px; border-radius: 6px; letter-spacing: 0.04em; }
+    .unlock-banner button { font: inherit; background: none; border: 0; font-size: 1.4rem; line-height: 1; cursor: pointer; color: inherit; padding: 0 4px; min-width: 36px; min-height: 36px; }
+    .lock-note { margin: 6px 0 0; font-size: 0.85rem; color: var(--barn-dark); font-family: "Segoe UI", system-ui, sans-serif; }
+    .lock-note a { color: var(--barn-dark); font-weight: 700; }
+    .lock-note[hidden] { display: none; }
+    .card.lockcard { border-left-color: var(--barn); background: #fff6e2; cursor: pointer; }
+    .print-btn { font: inherit; font-weight: 700; padding: 10px 16px; min-height: 44px; border: 0; border-radius: 6px; background: var(--green); color: #fff; cursor: pointer; margin: 0 0 10px; }
+    body.is-locked .print-btn { display: none; }
+    @media print {
+      .paywall, .unlock-banner, .print-btn, .lock-note { display: none !important; }
+      body.is-locked .locked-preview { display: none !important; }
+      body.printing-guide .wrap > *:not(#yearGuideSec) { display: none !important; }
+      body.printing-guide #yearGuideSec { border: 0; box-shadow: none; }
+      body.printing-guide .table-wrap { overflow: visible; }
+    }
   </style>
 </head>
 <body>
@@ -224,6 +279,8 @@
       <h1>Texas Garden Planting Calendar</h1>
       <p class="tagline">What to plant this month, how much to grow for your household, and when to expect a harvest — by Texas A&amp;M AgriLife gardening region.</p>
     </header>
+
+    <div id="unlockBanner" class="unlock-banner" role="status" hidden></div>
 
     <section class="controls">
       <div>
@@ -237,6 +294,7 @@
       <div>
         <label for="people">Household size</label>
         <select id="people"></select>
+        <p class="lock-note" id="peopleLock" hidden>🔒 Household planner (1–10 people) is in the <a href="#householdPaywall">full unlock</a>.</p>
       </div>
       <p class="hint" id="regionHint"></p>
     </section>
@@ -269,7 +327,7 @@
       <div class="cards" id="cards"></div>
     </section>
 
-    <section class="planner">
+    <section class="planner" id="harvestSec">
       <h2>Harvest date calculator</h2>
       <p style="margin-top:0;">Uses AgriLife’s days-to-harvest range from the day you plant or transplant. Actual harvest varies with variety and weather.</p>
       <div class="planner-row">
@@ -286,13 +344,18 @@
         </div>
       </div>
       <div class="planner-result" id="harvestResult"></div>
+      <div class="paywall-slot" data-gate="harvest"></div>
     </section>
 
     <section class="planner" id="yearGuideSec">
       <h2>Month-by-month planting guide</h2>
       <p>What to start each month in the region you picked above, with days to harvest in parentheses. From the same AgriLife planting windows used in the rest of the app. The fruit column comes from the fruit section below.</p>
+      <button type="button" class="print-btn" id="printGuide">🖨 Print this guide</button>
+      <div class="gated-body" id="yearGuideBody">
       <div class="table-wrap"><table><thead><tr><th>Month</th><th>What to plant (days to harvest)</th><th>Fruit and fruit trees to plant</th></tr></thead><tbody id="yearGuide"></tbody></table></div>
       <p id="yearGuideNote"></p>
+      </div>
+      <div class="paywall-slot" data-gate="guide"></div>
     </section>
 
     <section class="list" style="margin-top:8px;">
@@ -315,6 +378,7 @@
           <tbody id="tbody"></tbody>
         </table>
       </div>
+      <div class="paywall-slot" data-gate="household" id="householdPaywall"></div>
     </section>
 
     <section class="herbs">
@@ -411,6 +475,7 @@
     <section class="fruit" id="fruitSec">
       <h2>Fruit and fruit trees</h2>
       <p>Planting time, chill hours, varieties, years to first fruit, harvest, and feeding for common Texas fruits. Everything comes from Texas A&amp;M AgriLife fruit publications and AgriLife county fruit lists (sources below). A dash (—) means AgriLife did not give a value, so none is filled in. Most fruit trees go in bare-root while dormant in winter; strawberries are planted in fall and grown as an annual.</p>
+      <div class="gated-body" id="fruitBodyWrap">
       <p class="hint" id="fruitHint" style="margin-top:0;margin-bottom:12px;"></p>
       <div class="table-wrap">
         <table>
@@ -428,6 +493,8 @@
         </table>
       </div>
       <p style="margin-top:12px;"><strong>Chill hours</strong> are winter hours between about 32°F and 45°F. Peaches, plums, apples, pears and blueberries need a set number to bloom well, so choose varieties near your local average. Carmine sits near the Region III / IV line, so compare both lists and ask the Fayette County Extension office for local chill hours. Figs, persimmons, pomegranates, citrus and loquats have no chill requirement (Travis County chill page).</p>
+      </div>
+      <div class="paywall-slot" data-gate="fruit"></div>
       <p><strong>Fruit sources (Texas A&amp;M AgriLife only)</strong></p>
       <ol>
         <li>Hartmann, T., in Russell, A., “When and how to plant fruit trees for ‘fruitful’ results,” <cite>AgriLife Today</cite>, Jan. 20, 2026 (Dec–Feb for most fruit trees; wait for frost to pass for citrus and other subtropicals). <a href="https://agrilifetoday.tamu.edu/2026/01/20/when-and-how-to-plant-fruit-trees-for-fruitful-results/">Article</a></li>
@@ -976,7 +1043,7 @@
       var region = REGIONS[regionId];
       var frost = currentFrostDates();
 
-      el("regionHint").textContent = "AgriLife’s five gardening regions. " + region.cities + " are marked on the official EHT-056 map. Fayette County sits near the Region III / IV line. Amounts below are AgriLife’s per-person figures multiplied by " + people + ".";
+      el("regionHint").textContent = "AgriLife’s five gardening regions. " + region.cities + " are marked on the official EHT-056 map. Fayette County sits near the Region III / IV line." + (unlocked ? " Amounts below are AgriLife’s per-person figures multiplied by " + people + "." : "");
 
       el("frostGrid").innerHTML =
         frostCell("USDA zone", region.usda) +
@@ -986,9 +1053,9 @@
         frostCell("First fall frost", region.firstFrost);
       el("frostNote").textContent = region.note;
 
-      el("monthTitle").textContent = "Plant in " + MONTHS[month - 1] + " for a household of " + people;
-      el("amtHead").textContent = "Amount for " + people + (people === 1 ? " person" : " people");
-      el("listHint").textContent = "Days to harvest are from planting or transplanting (EHT-077 Table 9). Amounts are Table 9 “approximate planting per person,” scaled by household size. Fall dates marked “around” are the official average planting date. Highlighted rows are in season this month.";
+      el("monthTitle").textContent = unlocked ? ("Plant in " + MONTHS[month - 1] + " for a household of " + people) : ("Plant in " + MONTHS[month - 1]);
+      el("amtHead").textContent = unlocked ? ("Amount for " + people + (people === 1 ? " person" : " people")) : "Amount for your household 🔒";
+      el("listHint").textContent = "Days to harvest are from planting or transplanting (EHT-077 Table 9). " + (unlocked ? "Amounts are Table 9 “approximate planting per person,” scaled by household size. " : "Household amounts (1–10 people) are part of the full unlock. ") + "Fall dates marked “around” are the official average planting date. Highlighted rows are in season this month.";
 
       var cards = el("cards");
       cards.innerHTML = "";
@@ -1007,7 +1074,7 @@
         extra.push(harvestText(crop));
         var hw = harvestFromSpringStart(crop, regionId);
         if (hw !== "—") extra.push(hw);
-        extra.push(amountText(crop, people));
+        if (unlocked) extra.push(amountText(crop, people));
         if (crop.note) extra.push(crop.note);
         if (crop.fallNote && acts.some(function (a) { return /Fall/.test(a.label); })) extra.push(crop.fallNote);
         card.innerHTML = "<h3></h3><div class='actions'></div><p></p>";
@@ -1016,10 +1083,12 @@
         card.querySelector("p").textContent = details + " · " + extra.join(" · ");
         cards.appendChild(card);
       });
+      var lockedFruit = 0;
       FRUITS.forEach(function (f) {
         var fp = fruitPlant(f, regionId);
         if (fp.m.indexOf(month) < 0) return;
         shown += 1;
+        if (!unlocked) { lockedFruit += 1; return; }
         var card = document.createElement("article");
         card.className = "card fruitcard";
         card.innerHTML = "<h3></h3><div class='actions'><span class='pill fruit'>Fruit planting</span></div><p></p>";
@@ -1027,6 +1096,15 @@
         card.querySelector("p").textContent = fp.t + " · Years to first fruit: " + (f.years || "—");
         cards.appendChild(card);
       });
+      if (lockedFruit) {
+        var lc = document.createElement("article");
+        lc.className = "card lockcard";
+        lc.innerHTML = "<h3></h3><div class='actions'><span class='pill fruit'>Fruit planting</span></div><p></p>";
+        lc.querySelector("h3").textContent = "🔒 " + lockedFruit + (lockedFruit === 1 ? " fruit or fruit tree" : " fruits and fruit trees") + " to plant";
+        lc.querySelector("p").textContent = "Fruit planting times, varieties and years to first fruit for your region are in the full unlock. Tap to see how.";
+        lc.addEventListener("click", function () { var t = el("fruitSec"); if (t) t.scrollIntoView({ behavior: "smooth" }); });
+        cards.appendChild(lc);
+      }
       if (!shown) {
         var empty = document.createElement("div");
         empty.className = "empty";
@@ -1066,7 +1144,7 @@
             springSow = crop.frostRel.spring.lo + "–" + crop.frostRel.spring.hi + " weeks " + md + " frost-free date (enter a frost date)";
           }
         }
-        var td = [crop.name, indoorTxt, transLabel, springSow, fallTxt, harvestText(crop), harvestFromSpringStart(crop, regionId), amountText(crop, people)];
+        var td = [crop.name, indoorTxt, transLabel, springSow, fallTxt, harvestText(crop), harvestFromSpringStart(crop, regionId), unlocked ? amountText(crop, people) : "🔒 Full unlock"];
         for (var i = 0; i < td.length; i++) {
           var cell = document.createElement("td");
           if (i === 0) cell.className = "crop";
@@ -1118,6 +1196,7 @@
     }
     function renderYearGuide() {
       var body = el("yearGuide"); if (!body) return;
+      if (!unlocked) { lockedRows(body, 3, 4); var gn = el("yearGuideNote"); if (gn) gn.textContent = ""; return; }
       var region = el("region") ? el("region").value : "III";
       var NM = ["January","February","March","April","May","June","July","August","September","October","November","December"];
       var months = NM.map(function () { return []; }), none = [];
@@ -1298,6 +1377,7 @@
       var region = el("region") ? el("region").value : "III";
       var month = el("month") ? parseInt(el("month").value, 10) : 0;
       var hint = el("fruitHint");
+      if (!unlocked) { if (hint) hint.textContent = "Fruit details for " + REGIONS[region].label + " are in the full unlock."; lockedRows(body, 6, 4); return; }
       if (hint) hint.textContent = "Showing " + REGIONS[region].label + ". Region III shows the Travis County (Austin) list and Region IV the Harris County (Houston) list, the nearest AgriLife county lists to Carmine. For other regions, the statewide publications are shown. Highlighted rows are planting time in the month picked above.";
       body.innerHTML = "";
       FRUITS.forEach(function (f) {
@@ -1330,6 +1410,7 @@
       if (cropName.indexOf("fruit:") === 0) {
         var fbox = el("harvestResult");
         var fruit = FRUITS.filter(function (f) { return "fruit:" + f.name === cropName; })[0];
+        if (!unlocked) { fbox.textContent = "🔒 Fruit and fruit tree checks (years to first fruit, harvest season, planting time) are part of the full unlock."; return; }
         if (!fruit || !date) { fbox.textContent = "Pick a crop and a planting date."; return; }
         var freg = el("region") ? el("region").value : "III";
         var fy = fruit.years || "—"; if (!/\.$/.test(fy)) fy += ".";
@@ -1349,7 +1430,8 @@
         box.textContent = "Pick a crop and a planting date.";
         return;
       }
-      box.textContent = crop.name + ": " + harvestText(crop) + ". If you plant or transplant on " + fmtJSDate(date) + ", expect harvest " + harvestFromDate(crop, date) + ".";
+      if (unlocked) box.textContent = crop.name + ": " + harvestText(crop) + ". If you plant or transplant on " + fmtJSDate(date) + ", expect harvest " + harvestFromDate(crop, date) + ".";
+      else box.textContent = "🔒 " + crop.name + ": the harvest date estimate is part of the full unlock. The planting-time check below is free.";
       var regionEl = el("region");
       var chk = seasonCheck(crop, regionEl ? regionEl.value : "III", date);
       var warn = document.createElement("div");
@@ -1358,6 +1440,166 @@
       if (chk.known && !chk.ok) { warn.style.color = "#8a2f1f"; warn.textContent = "⚠ Not the right time to plant this in your region. Next good planting window: " + chk.next + "."; box.appendChild(warn); }
       else if (chk.known && chk.ok) { warn.style.color = "#3d6b2a"; warn.textContent = "✓ Good time to plant in your region (" + chk.label + ")."; box.appendChild(warn); }
       else { warn.style.color = "#6b5a3a"; warn.textContent = "No regional planting window for this crop. If AgriLife times it from your frost dates, enter them above."; box.appendChild(warn); }
+    }
+
+    /* ---- Paywall: one-time $7.99 unlock via Stripe Payment Link. No backend: the code is checked
+       against a SHA-256 hash and the unlock is remembered in localStorage on this device. ---- */
+    var UNLOCK_HASH = "ae9e6b5c67ded5b1a28a49d59460ad85f8ff6a5c0a27b22fffc51df357b847a4";
+    var STRIPE_URL = "https://buy.stripe.com/4gMbJ15Kl8yq3Hi20XcIE00";
+    var UNLOCK_KEY = "txGardenUnlock";
+    var unlocked = false;
+    try { unlocked = localStorage.getItem(UNLOCK_KEY) === UNLOCK_HASH; } catch (e) {}
+
+    function normCode(s) {
+      var c = String(s || "").toUpperCase().replace(/[\s_]+/g, "").replace(/[‐-―]/g, "-");
+      if (/^TXGARDEN[A-Z0-9]+$/.test(c)) c = "TXGARDEN-" + c.slice(8);
+      return c;
+    }
+    function sha256Fallback(ascii) {
+      function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+      var bytes = unescape(encodeURIComponent(ascii)), i, j, res = "";
+      var words = [], bitLen = bytes.length * 8, H = [], K = [], primes = 0, cand = 2;
+      var isComp = {};
+      while (primes < 64) {
+        if (!isComp[cand]) {
+          for (i = cand * cand; i < 313; i += cand) isComp[i] = 1;
+          if (primes < 8) H[primes] = (Math.pow(cand, 0.5) * 4294967296) | 0;
+          K[primes++] = (Math.pow(cand, 1 / 3) * 4294967296) | 0;
+        }
+        cand++;
+      }
+      bytes += "\x80";
+      while (bytes.length % 64 - 56) bytes += "\x00";
+      for (i = 0; i < bytes.length; i++) words[i >> 2] |= bytes.charCodeAt(i) << ((3 - i) % 4) * 8;
+      words[words.length] = (bitLen / 4294967296) | 0;
+      words[words.length] = bitLen;
+      for (j = 0; j < words.length;) {
+        var w = words.slice(j, j += 16), old = H.slice(0);
+        for (i = 0; i < 64; i++) {
+          var w15 = w[i - 15], w2 = w[i - 2], a = H[0], e = H[4];
+          var t1 = H[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & H[5]) ^ (~e & H[6])) + K[i] +
+            (w[i] = i < 16 ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+          var t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & H[1]) ^ (a & H[2]) ^ (H[1] & H[2]));
+          H = [(t1 + t2) | 0].concat(H);
+          H[4] = (H[4] + t1) | 0;
+          H.length = 8;
+        }
+        for (i = 0; i < 8; i++) H[i] = (H[i] + old[i]) | 0;
+      }
+      for (i = 0; i < 8; i++) for (j = 3; j + 1; j--) { var b = (H[i] >> (j * 8)) & 255; res += (b < 16 ? "0" : "") + b.toString(16); }
+      return res;
+    }
+    function sha256Hex(str) {
+      try {
+        if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+          return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function (buf) {
+            return Array.prototype.map.call(new Uint8Array(buf), function (b) { return (b < 16 ? "0" : "") + b.toString(16); }).join("");
+          }).catch(function () { return sha256Fallback(str); });
+        }
+      } catch (e) {}
+      return Promise.resolve(sha256Fallback(str));
+    }
+    function checkCode(code) {
+      var c = normCode(code);
+      if (!c) return Promise.resolve(false);
+      return sha256Hex(c).then(function (h) { return h === UNLOCK_HASH; });
+    }
+    function setUnlocked() {
+      unlocked = true;
+      try { localStorage.setItem(UNLOCK_KEY, UNLOCK_HASH); } catch (e) {}
+      applyGate();
+      rerenderAll();
+    }
+    function rerenderAll() {
+      render();
+      calcHarvest();
+      renderYearGuide();
+    }
+    function lockedRows(body, cols, rows) {
+      body.innerHTML = "";
+      for (var r = 0; r < rows; r++) {
+        var tr = document.createElement("tr");
+        for (var c = 0; c < cols; c++) {
+          var td = document.createElement("td");
+          td.textContent = c === 0 ? "▇▇▇▇▇▇" : "▇▇▇▇ ▇▇▇▇▇▇ ▇▇▇ ▇▇▇▇▇ ▇▇▇▇";
+          tr.appendChild(td);
+        }
+        body.appendChild(tr);
+      }
+    }
+    function showBanner(html, bad) {
+      var b = el("unlockBanner"); if (!b) return;
+      b.className = "unlock-banner" + (bad ? " bad" : "");
+      b.innerHTML = "<div></div><button type='button' aria-label='Close'>×</button>";
+      b.firstChild.innerHTML = html;
+      b.querySelector("button").addEventListener("click", function () { b.hidden = true; });
+      b.hidden = false;
+      try { b.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+    }
+    function esc(t) { return String(t).replace(/[&<>"']/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]; }); }
+    function makePaywall() {
+      var box = document.createElement("div");
+      box.className = "paywall";
+      box.innerHTML =
+        "<h3>Unlock the full Texas Garden Planner, $7.99, one time</h3>" +
+        "<p>Plan exactly how much to grow for your family, see the complete month-by-month guide you can print, and get 15 fruits and fruit trees with Texas A&amp;M planting times for your region. No subscription, and it’s yours on this device for good.</p>" +
+        "<div class='pw-actions'>" +
+          "<a class='pw-btn primary' href='" + STRIPE_URL + "'>Unlock now</a>" +
+          "<button type='button' class='pw-btn secondary pw-have'>I already have a code</button>" +
+        "</div>" +
+        "<form class='pw-code' hidden>" +
+          "<input type='text' autocomplete='off' autocapitalize='characters' spellcheck='false' placeholder='TXGARDEN-XXXXXX' aria-label='Unlock code'>" +
+          "<button type='submit' class='pw-btn primary'>Unlock</button>" +
+          "<p class='pw-msg' aria-live='polite'></p>" +
+        "</form>";
+      var form = box.querySelector("form"), input = form.querySelector("input"), msg = form.querySelector(".pw-msg");
+      box.querySelector(".pw-have").addEventListener("click", function () { form.hidden = !form.hidden; if (!form.hidden) input.focus(); });
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var val = input.value;
+        msg.className = "pw-msg"; msg.textContent = "Checking…";
+        checkCode(val).then(function (ok) {
+          if (ok) {
+            setUnlocked();
+            showBanner("<strong>Unlocked!</strong> The full Texas Garden Planner is now open on this device. Keep your code <code>" + esc(normCode(val)) + "</code> to unlock your other devices.");
+          } else {
+            msg.className = "pw-msg bad";
+            msg.textContent = "That code didn’t work. Check it against your Stripe receipt and try again.";
+          }
+        });
+      });
+      return box;
+    }
+    function applyGate() {
+      document.body.classList.toggle("is-locked", !unlocked);
+      document.body.classList.toggle("is-unlocked", unlocked);
+      Array.prototype.forEach.call(document.querySelectorAll(".paywall-slot"), function (slot) {
+        if (unlocked) slot.innerHTML = "";
+        else if (!slot.firstChild) slot.appendChild(makePaywall());
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(".gated-body"), function (g) {
+        g.classList.toggle("locked-preview", !unlocked);
+        if (unlocked) g.removeAttribute("aria-hidden"); else g.setAttribute("aria-hidden", "true");
+      });
+      var ps = el("people"); if (ps) ps.disabled = !unlocked;
+      var pl = el("peopleLock"); if (pl) pl.hidden = unlocked;
+    }
+    function handleUnlockParam() {
+      var params;
+      try { params = new URLSearchParams(window.location.search); } catch (e) { return; }
+      if (!params.has("unlock")) return;
+      var code = params.get("unlock");
+      params.delete("unlock");
+      var qs = params.toString();
+      try { history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash); } catch (e) {}
+      checkCode(code).then(function (ok) {
+        if (ok) {
+          setUnlocked();
+          showBanner("<strong>Thank you for your purchase!</strong> The full Texas Garden Planner is unlocked on this device. <br>Save your code: <code>" + esc(normCode(code)) + "</code> — enter it under “I already have a code” to unlock your phone, tablet or computer.");
+        } else if (!unlocked) {
+          showBanner("<strong>That unlock link didn’t work.</strong> If you paid, use “I already have a code” below with the code from your Stripe receipt.", true);
+        }
+      });
     }
 
     function init() {
@@ -1431,9 +1673,19 @@
       el("calcHarvest").addEventListener("click", calcHarvest);
       el("plantDate").addEventListener("change", calcHarvest);
       el("plantCrop").addEventListener("change", calcHarvest);
+      var pg = el("printGuide");
+      if (pg) pg.addEventListener("click", function () {
+        if (!unlocked) return;
+        document.body.classList.add("printing-guide");
+        window.print();
+        setTimeout(function () { document.body.classList.remove("printing-guide"); }, 500);
+      });
+      window.addEventListener("afterprint", function () { document.body.classList.remove("printing-guide"); });
+      applyGate();
       render();
       calcHarvest();
       renderYearGuide();
+      handleUnlockParam();
     }
 
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
