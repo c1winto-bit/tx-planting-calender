@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Texas Garden Planting Calendar — 290 Frontier</title>
+  <style>
+    :root {
+      --paper: #f6eedd;
+      --paper-dark: #efe4c9;
+      --ink: #2b2118;
+      --muted: #5c4e40;
+      --barn: #8a2f1f;
+      --barn-dark: #6c2418;
+      --green: #3f5a38;
+      --green-dark: #2d4228;
+      --gold: #b0893e;
+      --card: #fffaf0;
+      --line: #d4c4a4;
+      --indoor: #6b4c2a;
+      --transplant: #3f5a38;
+      --sow: #8a2f1f;
+      --clove: #5a4a7a;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, "Palatino Linotype", Palatino, "Times New Roman", serif;
+      background:
+        radial-gradient(1200px 500px at 10% -10%, rgba(176, 137, 62, 0.12), transparent 50%),
+        var(--paper);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+    header.hero {
+      border-bottom: 3px solid var(--barn);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+    .brand {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      letter-spacing: 0.22em;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--barn);
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin: 8px 0 8px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .tagline { color: var(--muted); margin: 0; font-size: 1.05rem; }
+    .controls, .frost, .soil, .herbs, .planner, .fruit {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 0 rgba(43, 33, 24, 0.04);
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: 1.5fr 0.7fr 0.7fr;
+      gap: 16px 20px;
+      align-items: end;
+    }
+    .frost-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 16px;
+      margin-top: 12px;
+    }
+    label {
+      display: block;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    select, input[type="date"], input[type="number"] {
+      width: 100%;
+      font: inherit;
+      font-size: 1rem;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .hint { font-size: 0.92rem; color: var(--muted); margin: 10px 0 0; grid-column: 1 / -1; }
+    h2 {
+      font-size: 1.35rem;
+      margin: 0 0 10px;
+      color: var(--green-dark);
+    }
+    .frost-grid, .soil-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .soil-grid { grid-template-columns: repeat(2, 1fr); }
+    .frost-item, .soil-card {
+      background: var(--paper-dark);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .frost-item .k, .soil-card h3 {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+    .frost-item .v { margin-top: 4px; font-weight: 700; }
+    .frost p.note, .soil p, .herbs p, .planner p, .fruit p { margin: 12px 0 0; font-size: 0.92rem; color: var(--muted); }
+    .soil p, .herbs p, .fruit p { margin: 0 0 8px; color: var(--ink); }
+    .fruit p.hint { color: var(--muted); }
+    .fruit ol { padding-left: 18px; font-size: 0.86rem; color: var(--muted); }
+    .fruit ol li { margin: 0 0 6px; }
+    .fruit ol a { color: var(--barn-dark); }
+    .card.fruitcard { border-left-color: var(--green); }
+    .pill.fruit { background: var(--gold); }
+    #fruitSec td { min-width: 120px; }
+    #fruitSec td.crop { min-width: 110px; white-space: normal; }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin: 0 0 14px;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.85rem;
+    }
+    .pill {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .pill.indoor { background: var(--indoor); }
+    .pill.transplant { background: var(--transplant); }
+    .pill.sow { background: var(--sow); }
+    .pill.clove { background: var(--clove); }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--gold);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 1.12rem; }
+    .card .actions { margin: 0 0 6px; }
+    .card p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+    .empty {
+      background: var(--card);
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      padding: 20px;
+      color: var(--muted);
+    }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 8px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    th {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--paper-dark);
+      position: sticky;
+      top: 0;
+    }
+    tr:last-child td { border-bottom: 0; }
+    tr.this-month { background: #f3ead0; }
+    td.crop { font-weight: 700; white-space: nowrap; }
+    .planner-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+    .planner-result { margin-top: 12px; font-size: 1rem; }
+    footer.sources {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer.sources a { color: var(--barn-dark); }
+    footer.sources ol { padding-left: 18px; }
+    footer.sources li { margin: 0 0 6px; }
+    .disclaimer { margin-top: 12px; }
+    @media (max-width: 800px) {
+      .controls, .frost-grid, .soil-grid, .frost-inputs, .planner-row { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #fff; }
+      header.hero { border-bottom-color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="brand">290 Frontier</div>
+      <h1>Texas Garden Planting Calendar</h1>
+      <p class="tagline">What to plant this month, how much to grow for your household, and when to expect a harvest — by Texas A&amp;M AgriLife gardening region.</p>
+    </header>
+
+    <section class="controls">
+      <div>
+        <label for="region">Gardening region</label>
+        <select id="region"></select>
+      </div>
+      <div>
+        <label for="month">Month</label>
+        <select id="month"></select>
+      </div>
+      <div>
+        <label for="people">Household size</label>
+        <select id="people"></select>
+      </div>
+      <p class="hint" id="regionHint"></p>
+    </section>
+
+    <section class="frost">
+      <h2>Frost and climate for this region</h2>
+      <div class="frost-grid" id="frostGrid"></div>
+      <p class="note" id="frostNote"></p>
+      <div class="frost-inputs">
+        <div>
+          <label for="lastFrost">Your last spring frost (optional)</label>
+          <input type="date" id="lastFrost">
+        </div>
+        <div>
+          <label for="firstFrost">Your first fall frost (optional)</label>
+          <input type="date" id="firstFrost">
+        </div>
+      </div>
+      <p class="hint">Enter dates for your place to unlock frost-relative crops such as okra and Chinese cabbage, which AgriLife lists as weeks before or after frost rather than by region. Leave blank to use only the official regional calendars. Suggested map isolines are shown above; they are not a substitute for your county’s dates.</p>
+    </section>
+
+    <section class="month">
+      <h2 id="monthTitle">Plant this month</h2>
+      <div class="legend">
+        <span><span class="pill indoor">Start indoors</span> sow seed inside</span>
+        <span><span class="pill transplant">Transplant</span> set plants out</span>
+        <span><span class="pill sow">Direct sow</span> seed in the garden</span>
+        <span><span class="pill clove">Sets / slips / cloves</span></span>
+      </div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section class="planner">
+      <h2>Harvest date calculator</h2>
+      <p style="margin-top:0;">Uses AgriLife’s days-to-harvest range from the day you plant or transplant. Actual harvest varies with variety and weather.</p>
+      <div class="planner-row">
+        <div>
+          <label for="plantDate">If I plant or transplant on</label>
+          <input type="date" id="plantDate">
+        </div>
+        <div>
+          <label for="plantCrop">this crop</label>
+          <select id="plantCrop"></select>
+        </div>
+        <div>
+          <button type="button" id="calcHarvest" style="font:inherit;padding:8px 14px;border:0;border-radius:6px;background:#8a2f1f;color:#fff;cursor:pointer;">Estimate harvest</button>
+        </div>
+      </div>
+      <div class="planner-result" id="harvestResult"></div>
+    </section>
+
+    <section class="planner" id="yearGuideSec">
+      <h2>Month-by-month planting guide</h2>
+      <p>What to start each month in the region you picked above, with days to harvest in parentheses. From the same AgriLife planting windows used in the rest of the app. The fruit column comes from the fruit section below.</p>
+      <div class="table-wrap"><table><thead><tr><th>Month</th><th>What to plant (days to harvest)</th><th>Fruit and fruit trees to plant</th></tr></thead><tbody id="yearGuide"></tbody></table></div>
+      <p id="yearGuideNote"></p>
+    </section>
+
+    <section class="list" style="margin-top:8px;">
+      <h2>Crop list for the selected region and household</h2>
+      <p class="hint" style="margin-top:0;margin-bottom:12px;" id="listHint"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Crop</th>
+              <th>Start indoors</th>
+              <th>Transplant / sets</th>
+              <th>Direct sow (spring)</th>
+              <th>Fall planting</th>
+              <th>Days to harvest</th>
+              <th>If planted at start of spring window</th>
+              <th id="amtHead">Amount to plant</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="herbs">
+      <h2>Culinary herbs that grow well in Texas</h2>
+      <p>From AgriLife’s <cite>Fall Vegetable Gardening Guide</cite> (EHT-056) and <cite>Growing Herbs in Texas</cite>. Most herbs do not have official regional planting calendars or per-person amounts in the vegetable tables, so those cells are left blank rather than filled in.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Herb</th>
+              <th>What AgriLife says</th>
+              <th>Planting notes (published only)</th>
+              <th>Days to harvest</th>
+              <th>Amount per person</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="crop">Basil</td>
+              <td>Easy from seed; tender — expect to lose it at the first frost.</td>
+              <td>Start seed indoors in early April, or sow in early spring. Space 12 inches. Prefers a protected sunny spot. (<cite>Growing Herbs in Texas</cite>)</td>
+              <td>Not published in the vegetable harvest table.</td>
+              <td>Not published.</td>
+            </tr>
+            <tr>
+              <td class="crop">Cilantro (coriander)</td>
+              <td>Easy from seed. Sow every few weeks for a steady supply of young leaves. Cool-season; heat makes it go to seed.</td>
+              <td>Direct-seed or transplant in late winter through early spring, and again in September and October for fall. Space about 4 inches. Soil pH 6–7; full sun. (AgriLife, cilantro as a Texas Superstar)</td>
+              <td>Often 35–45 days from sowing (same AgriLife article).</td>
+              <td>Not published.</td>
+            </tr>
+            <tr>
+              <td class="crop">Dill</td>
+              <td>One of the easiest herbs to grow from seed. Used in pickling and cooking.</td>
+              <td>EHT-056 lists dill among herbs that grow well in Texas; no statewide regional calendar date is published.</td>
+              <td>Not published.</td>
+              <td>Not published.</td>
+            </tr>
+            <tr>
+              <td class="crop">Parsley</td>
+              <td>Listed both as a vegetable (in the regional calendars and Table 9) and as a culinary herb. Italian (flat-leaf) and French (curly) types are named.</td>
+              <td>See the crop list above for regional dates. Seeds germinate slowly.</td>
+              <td>70–90 days (Table 9).</td>
+              <td>1–3 ft fresh or for canning (Table 9).</td>
+            </tr>
+            <tr>
+              <td class="crop">Chives</td>
+              <td>Smallest member of the onion family. Can be propagated by division or cuttings.</td>
+              <td>No official regional planting calendar in the vegetable tables.</td>
+              <td>Not published.</td>
+              <td>Not published.</td>
+            </tr>
+            <tr>
+              <td class="crop">Mint</td>
+              <td>Spearmint is the easiest; peppermint is harder. Tough and hardy; can be vigorous. Grows in shade or partial shade. Start from cuttings, roots, or transplants.</td>
+              <td>Plant perennials at the side of the garden so they don’t interfere with next year’s tilling. (EHT-056)</td>
+              <td>Not published.</td>
+              <td>Not published.</td>
+            </tr>
+            <tr>
+              <td class="crop">Oregano &amp; marjoram</td>
+              <td>Used in meats, pizza, soups, and stews. Several types of oregano are common in Texas.</td>
+              <td>Perennial herbs; plant at the side of the garden. No regional calendar date published.</td>
+              <td>Not published.</td>
+              <td>Not published.</td>
+            </tr>
+            <tr>
+              <td class="crop">Rosemary</td>
+              <td>Hardy; thrives in hot, dry climates. Several forms, including plants up to 4 feet tall.</td>
+              <td>Perennial; no regional calendar date published.</td>
+              <td>Not published.</td>
+              <td>Not published.</td>
+            </tr>
+            <tr>
+              <td class="crop">Sage</td>
+              <td>Doubles as a durable landscape plant. AgriLife says leaves should be dried before use.</td>
+              <td>Perennial; no regional calendar date published.</td>
+              <td>Not published.</td>
+              <td>Not published.</td>
+            </tr>
+            <tr>
+              <td class="crop">Thyme</td>
+              <td>Good ornamental in beds and rock gardens. AgriLife calls oregano and thyme basics of every herb garden.</td>
+              <td>Perennial; no regional calendar date published.</td>
+              <td>Not published.</td>
+              <td>Not published.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Tree fruits, berries, grapes, and pecans are not in AgriLife’s vegetable planting tables. They have their own section below, built from AgriLife fruit publications and county fruit-variety lists.</p>
+    </section>
+
+    <section class="fruit" id="fruitSec">
+      <h2>Fruit and fruit trees</h2>
+      <p>Planting time, chill hours, varieties, years to first fruit, harvest, and feeding for common Texas fruits. Everything comes from Texas A&amp;M AgriLife fruit publications and AgriLife county fruit lists (sources below). A dash (—) means AgriLife did not give a value, so none is filled in. Most fruit trees go in bare-root while dormant in winter; strawberries are planted in fall and grown as an annual.</p>
+      <p class="hint" id="fruitHint" style="margin-top:0;margin-bottom:12px;"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fruit</th>
+              <th>Best planting time (your region)</th>
+              <th>Chill hours and varieties for your region</th>
+              <th>Years to first fruit</th>
+              <th>Harvest season</th>
+              <th>Fertilizer notes</th>
+            </tr>
+          </thead>
+          <tbody id="fruitBody"></tbody>
+        </table>
+      </div>
+      <p style="margin-top:12px;"><strong>Chill hours</strong> are winter hours between about 32°F and 45°F. Peaches, plums, apples, pears and blueberries need a set number to bloom well, so choose varieties near your local average. Carmine sits near the Region III / IV line, so compare both lists and ask the Fayette County Extension office for local chill hours. Figs, persimmons, pomegranates, citrus and loquats have no chill requirement (Travis County chill page).</p>
+      <p><strong>Fruit sources (Texas A&amp;M AgriLife only)</strong></p>
+      <ol>
+        <li>Hartmann, T., in Russell, A., “When and how to plant fruit trees for ‘fruitful’ results,” <cite>AgriLife Today</cite>, Jan. 20, 2026 (Dec–Feb for most fruit trees; wait for frost to pass for citrus and other subtropicals). <a href="https://agrilifetoday.tamu.edu/2026/01/20/when-and-how-to-plant-fruit-trees-for-fruitful-results/">Article</a></li>
+        <li>Kamas, J., Stein, L. and Nesbitt, M., <cite>Texas Fruit and Nut Production: Peaches</cite>, EHT-022. <a href="https://aggie-horticulture.tamu.edu/fruit-nut/wp-content/uploads/sites/6/2015/04/peaches_2015.pdf">PDF</a></li>
+        <li>Stein, L., Kamas, J. and Nesbitt, M., <cite>Texas Fruit and Nut Production: Plums, Nectarines, Apricots, Cherries, Almonds and Prunus hybrids</cite>, E-612. <a href="https://aggie-horticulture.tamu.edu/fruit-nut/wp-content/uploads/sites/6/2015/04/plums_and_stone_fruit_2015.pdf">PDF</a></li>
+        <li><cite>Texas Fruit and Nut Production: Apples</cite>, EHT-017. <a href="https://aggie-horticulture.tamu.edu/fruit-nut/wp-content/uploads/sites/6/2015/04/apples_2015.pdf">PDF</a></li>
+        <li><cite>Texas Fruit and Nut Production: Pears</cite>, EHT-023. <a href="https://aggie-horticulture.tamu.edu/fruit-nut/wp-content/uploads/sites/6/2015/04/pears_2015.pdf">PDF</a></li>
+        <li><cite>Texas Fruit and Nut Production: Figs</cite>, EHT-019. <a href="https://aggie-horticulture.tamu.edu/fruit-nut/wp-content/uploads/sites/6/2015/04/figs_2015.pdf">PDF</a></li>
+        <li><cite>Texas Fruit and Nut Production: Persimmons</cite>, E-611. <a href="https://aggie-horticulture.tamu.edu/fruit-nut/wp-content/uploads/sites/6/2015/04/persimmons_2015.pdf">PDF</a></li>
+        <li><cite>Texas Fruit and Nut Production: Pomegranates</cite>, E-613. <a href="https://aggie-horticulture.tamu.edu/fruit-nut/wp-content/uploads/sites/6/2015/04/pomegranates_2015.pdf">PDF</a></li>
+        <li><cite>Texas Fruit and Nut Production: Pecans (Improved)</cite>, E-609. <a href="https://aggie-horticulture.tamu.edu/fruit-nut/wp-content/uploads/sites/6/2015/04/pecans_improved_2015.pdf">PDF</a></li>
+        <li><cite>Texas Fruit and Nut Production: Blackberries</cite>, E-602. <a href="https://aggie-horticulture.tamu.edu/fruit-nut/wp-content/uploads/sites/6/2015/04/blackberries_2015.pdf">PDF</a></li>
+        <li><cite>Texas Fruit and Nut Production: Blueberries</cite>, E-603. <a href="https://aggie-horticulture.tamu.edu/fruit-nut/wp-content/uploads/sites/6/2015/04/blueberries_2015.pdf">PDF</a></li>
+        <li>Aggie Horticulture fruit and nut fact sheets: <a href="https://aggie-horticulture.tamu.edu/fruit-nut/fact-sheets/jujube/">Jujube</a>; <a href="https://aggie-horticulture.tamu.edu/fruit-nut/fact-sheets/muscadine/">Muscadine</a>; McEachern, G.R., <a href="https://aggie-horticulture.tamu.edu/fruit-nut/fact-sheets/grape-arbors/">Grape Arbors</a>; Sauls, J., <a href="https://aggie-horticulture.tamu.edu/fruit-nut/fact-sheets/citrus/">Citrus</a> and <a href="https://aggie-horticulture.tamu.edu/fruit-nut/fact-sheets/citrus/table-1-common-texas-citrus-varieties/">Table 1, common Texas citrus varieties</a>.</li>
+        <li>Texas A&amp;M AgriLife Extension, Travis County: <a href="https://agrilifeextension.tamu.edu/wp-content/uploads/2025/01/Fruit-Varieties-for-Travis-County-2020.pdf">Fruit and Nut Varieties for Travis County</a>; <a href="https://travis-tx.tamu.edu/about-2/horticulture/edible-gardens-for-austin/fruits-and-nuts-for-austin/backyard-fruit-and-nut-production-tips/">Backyard Fruit and Nut Production Tips</a>; <a href="https://travis-tx.tamu.edu/about-2/horticulture/edible-gardens-for-austin/fruits-and-nuts-for-austin/chill-hour-requirements-for-austin/">Chill Hour Requirements for Austin</a>; <a href="https://travis-tx.tamu.edu/about-2/horticulture/edible-gardens-for-austin/fruits-and-nuts-for-austin/growing-strawberries-in-austin/">Growing Strawberries in Austin</a>.</li>
+        <li>Adams, W.D., et al., <cite>Recommended Fruit and Nut Varieties, Harris County and Vicinity</cite>, HC-GFS-06-008, Texas A&amp;M AgriLife Extension, Harris County. <a href="https://harris.agrilife.org/files/2025/02/fruitnut-2025.pdf">PDF</a></li>
+        <li>Texas AgriLife Extension, Galveston County: <cite>Guidelines for Planting Fruit Trees</cite>, GC-320, with the table of years to first fruit for Texas fruit crops (<a href="https://galveston.agrilife.org/files/2012/03/Guidelines-for-Planting-Fruit-Trees-in-Galveston-County-Pub.-CG-320.pdf">PDF</a>); <cite>Pecan Production Guidelines</cite>, GC-101 (<a href="https://galveston.agrilife.org/files/2012/03/Pecan-Production-Guidelines-for-Galveston-County-Publ.-GC-101.pdf">PDF</a>).</li>
+        <li>Strawberries: Russell, A., “7 tips for growing strawberries in Texas” (Hartmann), <cite>AgriLife Today</cite>, Oct. 20, 2026 (<a href="https://agrilifetoday.tamu.edu/2026/10/20/7-tips-for-growing-strawberries-in-texas/">article</a>); <cite>Commercial Strawberry Field Production in Texas</cite>, EHT-047 (<a href="https://aggie-horticulture.tamu.edu/wp-content/uploads/sites/6/2020/05/Production-Guide-for-Texas-Grown-Strawberries-1.pdf">PDF</a>); Wallace, R.W. and Webb, C.J., <cite>Low Tunnel Strawberry Guide for Home Gardeners on the Texas High Plains</cite> (<a href="https://aggie-horticulture.tamu.edu/wp-content/uploads/sites/6/2010/10/Low-Tunnel-Strawberry-Guide-for-Home-Gardeners-on-the-Texas-High-Plains-Final.pdf">PDF</a>).</li>
+      </ol>
+    </section>
+
+    <section class="soil">
+      <h2>Fertilizer and soil</h2>
+      <p>From AgriLife’s <cite>Texas Home Vegetable Gardening Guide</cite> (EHT-077) and <cite>Fertilizing a Garden</cite> (Masabni). Get a soil test about every two years through your county Extension office, and follow that report when you have one. The rates below are the published general guidance when you do not have a test. Do not use lawn fertilizer on a garden.</p>
+      <div class="soil-grid">
+        <div class="soil-card">
+          <h3>Soil pH</h3>
+          <p>A slightly acid soil is desirable for most vegetables. The Texas Vegetable Growers Handbook says a pH of 6.0 to 7.0 is ideal for good plant growth, with lime often used to reach about 6.5 to 7.0. <cite>Fertilizing a Garden</cite> says soils with pH below 5.7 need lime. Raising or lowering pH should follow a soil test — over-applying sulfur or other acidifiers can harm plants.</p>
+        </div>
+        <div class="soil-card">
+          <h3>Preplant fertilizer</h3>
+          <p>EHT-077: on deep sandy soil, apply a complete fertilizer such as 5-10-10 or 6-12-12 at 1 to 2 pounds per 100 square feet. On clay, use 10-20-10 or 12-24-12 at 1 to 2 pounds per 100 square feet, a few days before planting, mixed into the soil.</p>
+          <p><cite>Fertilizing a Garden</cite> gives a similar untested-soil rule: 2 to 3 pounds of 10-20-10 per 100 square feet, using 2 pounds on sandy soil and 3 pounds on mostly clay. If a fall garden follows a well-fertilized spring garden, use about half that rate (1 to 2 pounds per 100 square feet). On alkaline soils, EHT-077 also recommends 1-20-0 (superphosphate) at 1 to 1½ pounds per 100 linear feet of row, 2 to 4 inches below the seed or transplant roots.</p>
+        </div>
+        <div class="soil-card">
+          <h3>Side-dress timing</h3>
+          <p>EHT-077: for most soils, 2 to 3 pounds of 21-0-0 (ammonium sulfate) per 100 linear feet of row, applied in the furrow and watered in. For tomatoes, peppers, and squash, make this application at first fruit set. Side-dress leafy crops such as cabbage and lettuce when they develop several sets of character leaves.</p>
+          <p><cite>Fertilizing a Garden</cite> also describes a general side-dress of about ½ cup of garden fertilizer for every 10 feet of row, sprinkled along the sides and watered in, especially on sandy soils or after heavy rain. The amount and timing still vary by vegetable.</p>
+        </div>
+        <div class="soil-card">
+          <h3>Transplant starter and manure</h3>
+          <p>For tomato, pepper, eggplant, and cabbage transplants, AgriLife recommends a starter solution: 2 tablespoons of garden fertilizer in 1 gallon of water, then 1 cup of the mix in the hole, allowed to soak in before setting the plant.</p>
+          <p>If you use barnyard manure, <cite>Fertilizing a Garden</cite> says 20 to 30 pounds per 100 square feet, worked in, and not fresh manure. EHT-056 says never use poultry manure on a fall garden. At planting in an herb bed, EHT-056 recommends a slow-release fertilizer at 2 pounds per 100 square feet, and warns against too much nitrogen.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sources">
+      <p><strong>Sources.</strong> Planting dates, per-person amounts, harvest days, and fertilizer notes in this calendar are taken from Texas A&amp;M AgriLife Extension publications. They were not invented or averaged from other websites. Local weather still varies, so check with your county Extension office before you plant.</p>
+      <ol>
+        <li>Spring planting windows: <cite>Spring Planting Guide for Vegetable Crops</cite>, Aggie Horticulture / Texas AgriLife Extension (Jerry Parsons archive). <a href="https://aggie-horticulture.tamu.edu/archives/parsons/earthkind/ekgarden.html">Archive page</a>.</li>
+        <li>Fall average planting dates, last optimum dates, USDA zone table, region map, and culinary herbs that grow well in Texas: Stein, L. and Masabni, J., <cite>Fall Vegetable Gardening Guide</cite>, EHT-056, Texas A&amp;M AgriLife Extension Service, 5/14. <a href="https://agrilifeextension.tamu.edu/wp-content/uploads/2025/04/Fall-Vegetable-Gardening-Guide-EHT-056-Fall.pdf">PDF</a>.</li>
+        <li>Frost isolines: Masabni, J., <cite>Texas Home Vegetable Gardening Guide</cite>, EHT-077, Figures 1 and 2. Frost-relative planting (weeks before or after frost): EHT-077 Table 8. Days to harvest, length of harvest, and approximate planting per person: EHT-077 Table 9. Fertilizer rates and side-dress timing: EHT-077. <a href="https://agrilifeextension.tamu.edu/library/gardening/texas-home-vegetable-gardening-guide/">Guide</a>.</li>
+        <li>Weeks needed to grow transplants: Janne, E.E. and Roberts, R.E., “Timely Tips on Starting Seedlings at Home,” Texas A&amp;M AgriLife Extension / Earth-Kind. Indoor-start windows are those weeks counted back from the official spring set-out dates. <a href="https://aggie-horticulture.tamu.edu/earthkind/landscape/starting-seedlings-at-home/">Article</a>.</li>
+        <li>Additional fertilizer, lime-below-pH-5.7, side-dress (½ cup per 10 feet), starter solution, and manure rates: Masabni, J., <cite>Fertilizing a Garden</cite>. <a href="https://agrilifeextension.tamu.edu/library/gardening/fertilizing/">Guide</a>. Soil pH 6.0–7.0 as a general ideal: Texas Vegetable Growers Handbook, Chapter III, AgriLife.</li>
+        <li>Basil indoor/early-spring sowing: <cite>Growing Herbs in Texas</cite>, Texas A&amp;M AgriLife Extension Service. <a href="https://agrilifeextension.tamu.edu/wp-content/uploads/2025/05/growingherbsintexas_4.pdf">PDF</a>.</li>
+        <li>Cilantro planting windows, pH 6–7, and 35–45 days to harvest: Texas A&amp;M AgriLife Extension Service coverage of cilantro as a Texas Superstar plant.</li>
+        <li>Average January lows: NOAA NCEI 1991–2020 Climate Normals, via <a href="https://www.currentresults.com/Weather/Texas/temperature-january.php">Current Results</a>. The USDA zone figure is the average coldest night of the year, not a typical winter night.</li>
+        <li>Travis County 10-year average frost dates (example only, for Central Texas): Leander, P.G., Vegetable Garden Planting Guide, Texas A&amp;M AgriLife Extension Service, January 2025.</li>
+      </ol>
+      <p class="disclaimer">A 290 Frontier prototype for Texas home gardeners. Not an official AgriLife product. “Jay 1” in the spring guide for Southern peas in Region I is treated as May 1, which matches the north-to-south pattern of the rest of that row. Collards share a Table 9 line with kale (“Collard (Kale)”). Fruit planting months shown as “Dec–Feb” for apple, pear, persimmon, pomegranate and jujube use AgriLife’s statewide advice for most fruit trees, because those crops’ own fact sheets give no date.</p>
+    </footer>
+  </div>
+
+  <script>
+  /* Planting windows, harvest days, and per-person amounts from AgriLife sources in the footer. Do not invent dates or quantities. */
+  (function () {
+    "use strict";
+
+    var REGIONS = {
+      I: {
+        id: "I",
+        label: "Region I — Panhandle (Amarillo)",
+        cities: "Amarillo and the High Plains",
+        usda: "USDA Zone 6",
+        minTemp: "−10 to 0°F",
+        janLow: "About 25°F (Amarillo)",
+        lastFrost: "Around April 15 near Amarillo",
+        firstFrost: "Around November 1 near Amarillo",
+        note: "Read from AgriLife’s statewide frost isoline maps (EHT-077 Figures 1 and 2) and EHT-056 Table 3. Dates are map isolines for representative cities, not a single official date for every county in the region."
+      },
+      II: {
+        id: "II",
+        label: "Region II — South Plains & Far West (Lubbock, El Paso)",
+        cities: "Lubbock and El Paso",
+        usda: "USDA Zone 7",
+        minTemp: "0 to 10°F",
+        janLow: "About 27°F (Lubbock) to 35°F (El Paso)",
+        lastFrost: "About March 16 to March 31 (El Paso nearer Mar 16, Lubbock nearer Mar 31)",
+        firstFrost: "About November 1 to November 16",
+        note: "Read from AgriLife’s statewide frost isoline maps (EHT-077 Figures 1 and 2) and EHT-056 Table 3. Because this region spans more than one isoline, no single default frost date is filled in. Enter your own dates to see frost-relative crops."
+      },
+      III: {
+        id: "III",
+        label: "Region III — North & Central Texas (Dallas, Waco, Austin, Bryan)",
+        cities: "Dallas, Waco, Austin, and Bryan / College Station",
+        usda: "USDA Zone 8",
+        minTemp: "10 to 20°F",
+        janLow: "About 42°F (Austin)",
+        lastFrost: "About March 1 to March 16 on the statewide map (Austin and Waco nearer March 1)",
+        firstFrost: "About November 16 to December 1",
+        note: "Statewide isolines are from EHT-077 Figures 1 and 2. Travis County AgriLife also publishes 10-year station averages (January 2025): Camp Mabry last frost Feb 20 / first frost Dec 1; Austin-Bergstrom Mar 5 / Nov 13; Austin Great Hills Feb 25 / Nov 27. Local stations can differ from the statewide map. Fayette County (Carmine) sits near the Region III / IV line — Austin is III, Houston is IV. Enter your own frost dates if you have them."
+      },
+      IV: {
+        id: "IV",
+        label: "Region IV — Gulf Coast & South Texas (San Antonio, Houston, Corpus Christi, Laredo)",
+        cities: "San Antonio, Houston, Corpus Christi, and Laredo",
+        usda: "USDA Zone 9A",
+        minTemp: "20 to 25°F",
+        janLow: "About 41°F (San Antonio) to 46°F (Houston)",
+        lastFrost: "About January 30 to March 1 (San Antonio nearer Mar 1, Houston nearer Feb 14, southern coast nearer Jan 30)",
+        firstFrost: "About December 1 to December 16 (the coast nearer December 16)",
+        note: "Read from AgriLife’s statewide frost isoline maps (EHT-077 Figures 1 and 2) and EHT-056 Table 3. This region spans more than one isoline, so no single default frost date is filled in."
+      },
+      V: {
+        id: "V",
+        label: "Region V — Lower Rio Grande Valley (McAllen, Harlingen)",
+        cities: "McAllen and Harlingen",
+        usda: "USDA Zone 9B",
+        minTemp: "25 to 30°F",
+        janLow: "About 49°F (McAllen) to 53°F (Brownsville)",
+        lastFrost: "Often no freeze; some edges around January 30",
+        firstFrost: "Often no freeze",
+        note: "Read from AgriLife’s statewide frost isoline maps (EHT-077 Figures 1 and 2) and EHT-056 Table 3. Much of the lower Valley is mapped as having no average freeze."
+      }
+    };
+
+    var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    var MONTH_ABBR = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+    function D(m, d) { return { m: m, d: d }; }
+    function range(a, b) { return { type: "range", start: a, end: b }; }
+    function around(a) { return { type: "around", date: a }; }
+    function aroundTo(a, b) { return { type: "aroundTo", start: a, end: b }; }
+    function monthOnly(m) { return { type: "month", m: m }; }
+    function nr() { return { type: "nr" }; }
+    function afterDate(a) { return { type: "after", date: a }; }
+    function amt(kind, lo, hi) { return { kind: kind, lo: lo, hi: hi }; }
+    function frostRel(springLo, springHi, fallLo, fallHi, springMode, fallMode) {
+      return { spring: springMode ? { mode: springMode, lo: springLo, hi: springHi } : null,
+               fall: fallMode ? { mode: fallMode, lo: fallLo, hi: fallHi } : null };
+    }
+
+    var CROPS = [
+
+      { name: "Asparagus", harvestLo: 730, harvestHi: 730, harvestNote: "Table 9 lists 730 days; this is a perennial usually cut starting the second year.", indoorWeeks: null, springMethod: "crowns",
+        perFresh: amt("plants", 10, 15), perCan: amt("plants", 10, 15),
+        spring: { I: afterDate(D(3,1)), II: afterDate(D(2,15)), III: afterDate(D(2,1)), IV: afterDate(D(1,15)), V: nr() },
+        fall: { I: nr(), II: nr(), III: nr(), IV: nr(), V: nr() } },
+      { name: "Beans, snap bush", harvestLo: 45, harvestHi: 60, indoorWeeks: null, springMethod: "sow",
+        perFresh: amt("ft", 15, 16), perCan: amt("ft", 15, 20),
+        spring: { I: range(D(4,15), D(5,15)), II: range(D(4,1), D(5,5)), III: range(D(3,5), D(5,1)), IV: range(D(2,10), D(4,15)), V: range(D(2,1), D(3,15)) },
+        fall: { I: around(D(7,15)), II: around(D(8,1)), III: around(D(9,1)), IV: around(D(9,10)), V: around(D(10,1)) } },
+      { name: "Beans, snap pole", harvestLo: 60, harvestHi: 70, indoorWeeks: null, springMethod: "sow",
+        perFresh: amt("ft", 5, 6), perCan: amt("ft", 8, 10),
+        spring: { I: range(D(4,15), D(5,1)), II: range(D(4,1), D(5,1)), III: range(D(3,5), D(4,15)), IV: range(D(2,10), D(3,15)), V: range(D(2,1), D(3,15)) },
+        fall: { I: null, II: null, III: null, IV: null, V: null },
+        frostRel: frostRel(1, 4, 14, 16, "after", "before"),
+        note: "Fall is not in the regional date table. Table 8 lists fall as 14 to 16 weeks before the first freeze." },
+      { name: "Beans, lima bush", harvestLo: 65, harvestHi: 80, indoorWeeks: null, springMethod: "sow",
+        perFresh: amt("ft", 10, 15), perCan: amt("ft", 15, 20),
+        spring: { I: range(D(5,1), D(5,15)), II: range(D(4,15), D(5,15)), III: range(D(3,15), D(4,15)), IV: range(D(3,1), D(4,1)), V: range(D(2,15), D(4,1)) },
+        fall: { I: around(D(7,15)), II: around(D(7,25)), III: around(D(8,20)), IV: around(D(9,1)), V: around(D(9,15)) } },
+      { name: "Beans, lima pole", harvestLo: 75, harvestHi: 85, indoorWeeks: null, springMethod: "sow",
+        perFresh: amt("ft", 5, 6), perCan: amt("ft", 8, 10),
+        spring: { I: range(D(5,1), D(5,15)), II: range(D(4,15), D(5,15)), III: range(D(3,15), D(4,15)), IV: range(D(3,1), D(4,1)), V: range(D(2,15), D(4,1)) },
+        fall: { I: null, II: null, III: null, IV: null, V: null },
+        frostRel: frostRel(1, 4, 14, 16, "after", "before"),
+        note: "Fall is not in the regional date table. Table 8 lists fall as 14 to 16 weeks before the first freeze." },
+      { name: "Beets", harvestLo: 50, harvestHi: 60, indoorWeeks: null, springMethod: "sow",
+        perFresh: amt("ft", 5, 10), perCan: amt("ft", 10, 20),
+        spring: { I: range(D(3,1), D(6,1)), II: range(D(2,15), D(5,20)), III: range(D(2,1), D(3,1)), IV: range(D(1,15), D(4,15)), V: range(D(1,1), D(3,1)) },
+        fall: { I: around(D(8,15)), II: around(D(9,1)), III: around(D(10,15)), IV: around(D(11,1)), V: around(D(12,15)) } },
+      { name: "Broccoli", harvestLo: 60, harvestHi: 80, indoorWeeks: [5, 7], springMethod: "either",
+        perFresh: amt("plants", 3, 5), perCan: amt("plants", 5, 6),
+        spring: { I: range(D(3,1), D(6,15)), II: range(D(2,15), D(3,20)), III: range(D(2,1), D(3,1)), IV: range(D(1,15), D(2,25)), V: range(D(1,1), D(2,15)) },
+        fall: { I: aroundTo(D(7,15), D(8,1)), II: aroundTo(D(8,1), D(8,20)), III: aroundTo(D(9,1), D(9,20)), IV: aroundTo(D(10,1), D(10,20)), V: aroundTo(D(11,1), D(11,20)) } },
+      { name: "Brussels sprouts", harvestLo: 90, harvestHi: 100, indoorWeeks: null, springMethod: "either",
+        perFresh: amt("plants", 2, 5), perCan: amt("plants", 5, 8),
+        spring: { I: range(D(2,15), D(4,1)), II: range(D(2,15), D(3,10)), III: nr(), IV: nr(), V: nr() },
+        fall: { I: aroundTo(D(7,15), D(8,1)), II: aroundTo(D(8,1), D(8,20)), III: aroundTo(D(9,1), D(9,20)), IV: aroundTo(D(10,1), D(10,20)), V: aroundTo(D(11,1), D(11,20)) } },
+      { name: "Cabbage", harvestLo: 60, harvestHi: 90, indoorWeeks: [5, 7], springMethod: "either",
+        perFresh: amt("plants", 3, 4), perCan: amt("plants", 5, 10),
+        spring: { I: range(D(3,10), D(4,15)), II: range(D(2,15), D(3,10)), III: range(D(2,1), D(3,1)), IV: range(D(1,15), D(2,10)), V: range(D(1,1), D(2,1)) },
+        fall: { I: aroundTo(D(7,15), D(8,1)), II: aroundTo(D(8,1), D(8,20)), III: aroundTo(D(9,1), D(9,20)), IV: aroundTo(D(10,1), D(10,20)), V: aroundTo(D(11,1), D(11,20)) } },
+      { name: "Cabbage, Chinese", harvestLo: 65, harvestHi: 70, indoorWeeks: null, springMethod: "sow",
+        perFresh: amt("ft", 3, 10), perCan: null,
+        spring: { I: null, II: null, III: null, IV: null, V: null },
+        fall: { I: null, II: null, III: null, IV: null, V: null },
+        frostRel: frostRel(4, 6, 12, 14, "before", "before"),
+        note: "Not in the regional date tables. Table 8: plant 4 to 6 weeks before the frost-free date in spring, and 12 to 14 weeks before the first freeze in fall." },
+      { name: "Carrots", harvestLo: 70, harvestHi: 80, indoorWeeks: null, springMethod: "sow",
+        perFresh: amt("ft", 5, 10), perCan: amt("ft", 10, 15),
+        spring: { I: range(D(3,10), D(4,15)), II: range(D(2,15), D(3,10)), III: range(D(1,15), D(3,1)), IV: range(D(1,15), D(2,10)), V: range(D(1,1), D(2,1)) },
+        fall: { I: around(D(7,15)), II: around(D(8,15)), III: around(D(11,10)), IV: around(D(11,20)), V: around(D(12,15)) } },
+      { name: "Cauliflower", harvestLo: 70, harvestHi: 90, indoorWeeks: [5, 7], springMethod: "transplant",
+        perFresh: amt("plants", 3, 5), perCan: amt("plants", 8, 12),
+        spring: { I: range(D(3,1), D(4,15)), II: range(D(2,15), D(3,10)), III: range(D(2,1), D(3,1)), IV: range(D(1,15), D(2,15)), V: range(D(1,15), D(2,15)) },
+        fall: { I: aroundTo(D(7,15), D(8,1)), II: aroundTo(D(8,1), D(8,20)), III: aroundTo(D(9,1), D(9,20)), IV: aroundTo(D(10,1), D(10,20)), V: aroundTo(D(11,1), D(11,20)) } },
+      { name: "Swiss chard", harvestLo: 45, harvestHi: 55, indoorWeeks: null, springMethod: "sow",
+        perFresh: amt("plants", 3, 5), perCan: amt("plants", 8, 12),
+        spring: { I: range(D(3,1), D(6,1)), II: range(D(2,15), D(5,1)), III: range(D(2,1), D(3,10)), IV: range(D(1,15), D(4,1)), V: range(D(1,1), D(4,1)) },
+        fall: { I: around(D(8,1)), II: around(D(8,15)), III: around(D(10,1)), IV: around(D(10,20)), V: around(D(12,15)) } },
+      { name: "Collards", harvestLo: 50, harvestHi: 80, indoorWeeks: null, springMethod: "sow",
+        perFresh: amt("ft", 5, 10), perCan: amt("ft", 5, 10),
+        spring: { I: range(D(3,1), D(5,1)), II: range(D(2,15), D(4,10)), III: range(D(2,1), D(3,25)), IV: range(D(1,15), D(3,15)), V: range(D(1,1), D(3,15)) },
+        fall: { I: around(D(8,1)), II: around(D(8,15)), III: around(D(10,10)), IV: around(D(10,20)), V: around(D(12,15)) },
+        note: "Table 9 lists this line as “Collard (Kale).” The same per-person amount is used for kale." },
+      { name: "Corn, sweet", harvestLo: 70, harvestHi: 90, indoorWeeks: null, springMethod: "sow",
+        perFresh: amt("ft", 10, 15), perCan: amt("ft", 30, 50),
+        spring: { I: range(D(4,1), D(5,20)), II: range(D(3,15), D(5,1)), III: range(D(2,25), D(5,1)), IV: range(D(2,15), D(3,15)), V: range(D(2,1), D(3,15)) },
+        fall: { I: around(D(7,1)), II: around(D(8,10)), III: around(D(8,20)), IV: around(D(9,10)), V: around(D(9,20)) } },
+      { name: "Cucumber", harvestLo: 50, harvestHi: 70, indoorWeeks: [2, 3], springMethod: "sow",
+        perFresh: amt("hills", 1, 2), perCan: amt("hills", 3, 5),
+        spring: { I: range(D(4,15), D(6,1)), II: range(D(4,1), D(5,15)), III: range(D(3,5), D(5,1)), IV: range(D(2,1), D(4,10)), V: range(D(2,1), D(4,1)) },
+        fall: { I: around(D(7,15)), II: around(D(8,1)), III: around(D(9,1)), IV: around(D(9,10)), V: around(D(10,1)) } },
+      { name: "Eggplant", harvestLo: 80, harvestHi: 90, indoorWeeks: [7, 8], springMethod: "transplant",
+        perFresh: amt("plants", 2, 3), perCan: amt("plants", 2, 3),
+        spring: { I: range(D(5,10), D(6,1)), II: range(D(4,10), D(5,1)), III: range(D(3,15), D(5,1)), IV: range(D(2,20), D(4,1)), V: range(D(2,1), D(3,15)) },
+        fall: { I: aroundTo(D(7,1), D(6,25)), II: aroundTo(D(6,15), D(7,10)), III: aroundTo(D(7,1), D(7,25)), IV: aroundTo(D(7,10), D(8,10)), V: aroundTo(D(8,1), D(9,1)) } },
+      { name: "Garlic (cloves)", harvestLo: 140, harvestHi: 150, indoorWeeks: null, springMethod: "cloves",
+        perFresh: null, perCan: amt("ft", 1, 5),
+        spring: { I: range(D(1,1), D(1,15)), II: nr(), III: nr(), IV: nr(), V: nr() },
+        fall: { I: monthOnly(7), II: monthOnly(8), III: monthOnly(10), IV: monthOnly(11), V: monthOnly(12) } },
+      { name: "Kohlrabi", harvestLo: 55, harvestHi: 75, indoorWeeks: null, springMethod: "sow",
+        perFresh: amt("ft", 3, 5), perCan: amt("ft", 5, 10),
+        spring: { I: range(D(3,1), D(4,15)), II: range(D(2,15), D(3,1)), III: range(D(2,1), D(3,1)), IV: range(D(1,15), D(2,15)), V: range(D(1,1), D(2,15)) },
+        fall: { I: around(D(8,15)), II: around(D(9,1)), III: around(D(9,10)), IV: around(D(10,1)), V: around(D(11,1)) } },
+      { name: "Lettuce", harvestLo: 40, harvestHi: 80, indoorWeeks: [4, 6], springMethod: "either",
+        perFresh: amt("ft", 5, 15), perCan: null,
+        spring: { I: range(D(3,1), D(5,15)), II: range(D(2,15), D(5,1)), III: range(D(2,1), D(3,15)), IV: range(D(1,15), D(3,15)), V: range(D(1,1), D(3,1)) },
+        fall: { I: around(D(9,1)), II: around(D(9,15)), III: around(D(10,10)), IV: around(D(11,1)), V: around(D(12,1)) } }
+
+      ,{ name: "Cantaloupe (muskmelon)", harvestLo: 85, harvestHi: 100, indoorWeeks: [2, 3], springMethod: "sow",
+        perFresh: amt("hills", 3, 5), perCan: null,
+        spring: { I: range(D(5,1), D(6,1)), II: range(D(4,10), D(5,1)), III: range(D(3,15), D(5,1)), IV: range(D(2,20), D(4,15)), V: range(D(2,1), D(4,1)) },
+        fall: { I: null, II: null, III: null, IV: null, V: null } },
+      { name: "Mustard", harvestLo: 30, harvestHi: 40, indoorWeeks: null, springMethod: "sow",
+        perFresh: amt("ft", 5, 10), perCan: amt("ft", 10, 15),
+        spring: { I: range(D(3,1), D(5,15)), II: range(D(2,15), D(5,1)), III: range(D(2,1), D(4,1)), IV: range(D(1,15), D(3,15)), V: range(D(1,1), D(3,1)) },
+        fall: { I: around(D(9,1)), II: around(D(10,1)), III: around(D(11,1)), IV: around(D(12,1)), V: around(D(12,15)) } },
+      { name: "Okra", harvestLo: 55, harvestHi: 65, indoorWeeks: null, springMethod: "sow",
+        perFresh: amt("ft", 4, 6), perCan: amt("ft", 6, 10),
+        spring: { I: null, II: null, III: null, IV: null, V: null },
+        fall: { I: null, II: null, III: null, IV: null, V: null },
+        frostRel: frostRel(2, 6, 12, 16, "after", "before"),
+        note: "Not in the regional date tables. Table 8: plant 2 to 6 weeks after the frost-free date in spring, and 12 to 16 weeks before the first freeze in fall." },
+      { name: "Onion", harvestLo: 80, harvestHi: 120, indoorWeeks: [8, 10], springMethod: "plants",
+        perFresh: amt("ft", 3, 5), perCan: amt("ft", 30, 50),
+        spring: { I: range(D(3,1), D(4,15)), II: range(D(2,15), D(3,10)), III: range(D(2,1), D(3,1)), IV: range(D(1,15), D(2,10)), V: range(D(1,1), D(2,1)) },
+        fall: { I: nr(), II: nr(), III: around(D(11,1)), IV: around(D(12,1)), V: around(D(12,15)) },
+        fallNote: "Fall dates are for onion seed (EHT-056). Spring dates are for onion plants. Table 9 lists 80–120 days for bulb onions and 90–120 for onions from seed." },
+      { name: "Parsley", harvestLo: 70, harvestHi: 90, indoorWeeks: null, springMethod: "sow",
+        perFresh: amt("ft", 1, 3), perCan: amt("ft", 1, 3),
+        spring: { I: range(D(3,1), D(4,15)), II: range(D(2,15), D(3,10)), III: range(D(2,1), D(3,1)), IV: range(D(1,15), D(2,10)), V: range(D(1,1), D(2,1)) },
+        fall: { I: around(D(9,15)), II: around(D(10,1)), III: around(D(10,10)), IV: around(D(11,1)), V: around(D(12,1)) } },
+      { name: "Peas, English", harvestLo: 55, harvestHi: 90, indoorWeeks: null, springMethod: "sow",
+        perFresh: amt("ft", 15, 20), perCan: amt("ft", 40, 60),
+        spring: { I: range(D(2,15), D(3,15)), II: range(D(2,15), D(3,1)), III: range(D(2,1), D(3,1)), IV: range(D(1,15), D(2,1)), V: nr() },
+        fall: { I: null, II: null, III: null, IV: null, V: null } },
+      { name: "Peas, Southern", harvestLo: 60, harvestHi: 70, indoorWeeks: null, springMethod: "sow",
+        perFresh: amt("ft", 10, 15), perCan: amt("ft", 20, 50),
+        spring: { I: range(D(5,1), D(6,15)), II: range(D(4,20), D(5,15)), III: range(D(3,25), D(5,20)), IV: range(D(3,15), D(4,15)), V: range(D(3,1), D(4,15)) },
+        fall: { I: around(D(6,15)), II: around(D(7,1)), III: around(D(8,1)), IV: around(D(8,15)), V: around(D(9,1)) },
+        note: "Region I spring start is printed as “Jay 1” in the AgriLife spring guide; treated here as May 1." },
+      { name: "Pepper", harvestLo: 60, harvestHi: 90, indoorWeeks: [7, 8], springMethod: "transplant",
+        perFresh: amt("plants", 3, 5), perCan: amt("plants", 3, 5),
+        spring: { I: range(D(5,10), D(6,1)), II: range(D(4,10), D(5,1)), III: range(D(3,15), D(5,1)), IV: range(D(2,20), D(3,10)), V: range(D(2,1), D(3,10)) },
+        fall: { I: aroundTo(D(6,1), D(6,25)), II: aroundTo(D(6,15), D(7,10)), III: aroundTo(D(7,1), D(7,25)), IV: aroundTo(D(7,15), D(8,10)), V: aroundTo(D(8,1), D(9,1)) } },
+      { name: "Potato, Irish", harvestLo: 75, harvestHi: 100, indoorWeeks: null, springMethod: "seed-potato",
+        perFresh: amt("ft", 50, 100), perCan: null,
+        spring: { I: range(D(3,15), D(4,7)), II: range(D(3,10), D(4,1)), III: range(D(2,15), D(3,1)), IV: range(D(1,15), D(2,15)), V: range(D(1,1), D(2,1)) },
+        fall: { I: nr(), II: around(D(8,1)), III: around(D(9,1)), IV: around(D(10,1)), V: nr() } },
+      { name: "Potato, sweet (slips)", harvestLo: 100, harvestHi: 130, indoorWeeks: null, springMethod: "slips",
+        perFresh: amt("plants", 5, 10), perCan: amt("plants", 10, 20),
+        spring: { I: range(D(5,15), D(6,15)), II: range(D(4,25), D(5,15)), III: range(D(4,10), D(5,15)), IV: range(D(3,15), D(5,10)), V: range(D(3,1), D(4,15)) },
+        fall: { I: null, II: null, III: null, IV: null, V: null } },
+      { name: "Pumpkin", harvestLo: 75, harvestHi: 100, indoorWeeks: null, springMethod: "sow",
+        perFresh: amt("hills", 1, 2), perCan: amt("hills", 1, 2),
+        spring: { I: range(D(5,15), D(6,1)), II: range(D(4,25), D(5,20)), III: range(D(4,1), D(4,20)), IV: range(D(3,10), D(5,1)), V: range(D(3,1), D(4,1)) },
+        fall: { I: around(D(6,1)), II: around(D(7,1)), III: around(D(8,1)), IV: around(D(8,10)), V: around(D(9,1)) } },
+      { name: "Radish", harvestLo: 25, harvestHi: 40, indoorWeeks: null, springMethod: "sow",
+        perFresh: amt("ft", 3, 5), perCan: null,
+        spring: { I: range(D(3,1), D(4,1)), II: range(D(2,15), D(5,20)), III: range(D(2,1), D(5,1)), IV: range(D(1,15), D(4,15)), V: range(D(1,1), D(4,1)) },
+        fall: { I: around(D(9,1)), II: around(D(10,1)), III: around(D(11,25)), IV: around(D(12,1)), V: around(D(12,15)) } },
+      { name: "Spinach", harvestLo: 40, harvestHi: 60, indoorWeeks: null, springMethod: "sow",
+        perFresh: amt("ft", 5, 10), perCan: amt("ft", 10, 15),
+        spring: { I: range(D(3,1), D(4,1)), II: range(D(2,1), D(3,1)), III: range(D(1,1), D(2,15)), IV: range(D(1,1), D(2,15)), V: range(D(1,1), D(2,1)) },
+        fall: { I: around(D(8,15)), II: around(D(9,1)), III: around(D(11,15)), IV: around(D(12,1)), V: around(D(12,15)) } },
+      { name: "Squash, summer", harvestLo: 50, harvestHi: 60, indoorWeeks: [2, 3], springMethod: "sow",
+        perFresh: amt("hills", 2, 3), perCan: amt("hills", 2, 3),
+        spring: { I: range(D(5,1), D(6,1)), II: range(D(4,10), D(5,1)), III: range(D(3,5), D(5,1)), IV: range(D(2,10), D(4,10)), V: range(D(2,1), D(4,1)) },
+        fall: { I: around(D(8,1)), II: around(D(8,15)), III: around(D(9,10)), IV: around(D(10,1)), V: around(D(10,10)) } },
+      { name: "Squash, winter", harvestLo: 85, harvestHi: 100, indoorWeeks: [2, 3], springMethod: "sow",
+        perFresh: amt("hills", 1, 3), perCan: amt("hills", 1, 3),
+        spring: { I: range(D(5,1), D(5,15)), II: range(D(4,1), D(4,25)), III: range(D(3,5), D(5,1)), IV: range(D(2,10), D(4,10)), V: range(D(2,1), D(4,1)) },
+        fall: { I: around(D(6,15)), II: around(D(7,1)), III: around(D(8,10)), IV: around(D(9,1)), V: around(D(9,10)) } },
+      { name: "Tomato", harvestLo: 70, harvestHi: 90, indoorWeeks: [5, 6], springMethod: "transplant",
+        perFresh: amt("plants", 3, 5), perCan: amt("plants", 5, 10),
+        spring: { I: range(D(5,10), D(6,1)), II: range(D(4,10), D(5,1)), III: range(D(3,15), D(4,10)), IV: range(D(2,20), D(3,10)), V: range(D(2,10), D(3,10)) },
+        fall: { I: aroundTo(D(6,1), D(6,25)), II: aroundTo(D(6,15), D(7,10)), III: aroundTo(D(7,1), D(7,25)), IV: aroundTo(D(7,10), D(8,10)), V: aroundTo(D(8,1), D(9,1)) } },
+      { name: "Turnip greens", harvestLo: 30, harvestHi: 30, indoorWeeks: null, springMethod: "sow",
+        perFresh: amt("ft", 5, 10), perCan: null,
+        spring: { I: range(D(3,1), D(6,1)), II: range(D(2,15), D(5,20)), III: range(D(2,1), D(3,10)), IV: range(D(1,15), D(4,15)), V: range(D(1,1), D(3,1)) },
+        fall: { I: around(D(9,1)), II: around(D(10,15)), III: around(D(11,1)), IV: around(D(12,1)), V: around(D(12,15)) },
+        note: "Uses the “Turnip” planting dates from the regional guides. Days and amounts are the Table 9 “Turnip, greens” line." },
+      { name: "Turnip roots", harvestLo: 30, harvestHi: 60, indoorWeeks: null, springMethod: "sow",
+        perFresh: amt("ft", 5, 10), perCan: amt("ft", 5, 10),
+        spring: { I: range(D(3,1), D(6,1)), II: range(D(2,15), D(5,20)), III: range(D(2,1), D(3,10)), IV: range(D(1,15), D(4,15)), V: range(D(1,1), D(3,1)) },
+        fall: { I: around(D(9,1)), II: around(D(10,15)), III: around(D(11,1)), IV: around(D(12,1)), V: around(D(12,15)) },
+        note: "Uses the “Turnip” planting dates from the regional guides. Days and amounts are the Table 9 “Turnip, roots” line." },
+      { name: "Watermelon", harvestLo: 80, harvestHi: 100, indoorWeeks: [2, 3], springMethod: "sow",
+        perFresh: amt("hills", 2, 4), perCan: null,
+        spring: { I: range(D(5,10), D(5,15)), II: range(D(4,10), D(5,1)), III: range(D(3,15), D(5,1)), IV: range(D(2,20), D(4,1)), V: range(D(2,1), D(4,1)) },
+        fall: { I: null, II: null, III: null, IV: null, V: null } }
+    ];
+
+    function fmtDate(dt) {
+      return MONTH_ABBR[dt.m - 1] + " " + dt.d;
+    }
+    function fmtJSDate(date) {
+      return MONTH_ABBR[date.getMonth()] + " " + date.getDate();
+    }
+    function toDay(dt) {
+      return new Date(2024, dt.m - 1, dt.d);
+    }
+    function fromDay(date) {
+      return { m: date.getMonth() + 1, d: date.getDate() };
+    }
+    function addWeeks(dt, weeks) {
+      var date = toDay(dt);
+      date.setDate(date.getDate() + weeks * 7);
+      return fromDay(date);
+    }
+    function addDaysToDate(date, days) {
+      var d = new Date(date.getTime());
+      d.setDate(d.getDate() + days);
+      return d;
+    }
+    function parseInputDate(val) {
+      if (!val) return null;
+      var p = val.split("-");
+      if (p.length !== 3) return null;
+      return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+    }
+    function indoorWindow(springWin, weeks) {
+      if (!springWin || springWin.type !== "range" || !weeks) return null;
+      return range(addWeeks(springWin.start, -weeks[1]), addWeeks(springWin.end, -weeks[0]));
+    }
+    function monthsTouched(win) {
+      var set = {};
+      if (!win) return set;
+      if (win.type === "nr") return set;
+      if (win.type === "month") { set[win.m] = true; return set; }
+      if (win.type === "around") { set[win.date.m] = true; return set; }
+      if (win.type === "after") { set[win.date.m] = true; return set; }
+      var start = win.start || win.date;
+      var end = win.end || win.date;
+      if (!start || !end) return set;
+      var a = toDay(start);
+      var b = toDay(end);
+      if (b < a) {
+        set[start.m] = true;
+        set[end.m] = true;
+        return set;
+      }
+      var cur = new Date(a.getTime());
+      cur.setDate(1);
+      var last = new Date(b.getFullYear(), b.getMonth(), 1);
+      while (cur <= last) {
+        set[cur.getMonth() + 1] = true;
+        cur.setMonth(cur.getMonth() + 1);
+      }
+      return set;
+    }
+    function inMonth(win, month) {
+      return !!monthsTouched(win)[month];
+    }
+    function fmtWin(win) {
+      if (!win) return "—";
+      if (win.type === "nr") return "Not recommended";
+      if (win.type === "month") return MONTHS[win.m - 1];
+      if (win.type === "around") return "Around " + fmtDate(win.date);
+      if (win.type === "after") return "After " + fmtDate(win.date);
+      if (win.type === "aroundTo") {
+        var a = fmtDate(win.start);
+        var b = fmtDate(win.end);
+        if (toDay(win.end) < toDay(win.start)) {
+          return "Around " + a + "; last optimum " + b;
+        }
+        return "Around " + a + "–" + b;
+      }
+      if (win.type === "range") return fmtDate(win.start) + "–" + fmtDate(win.end);
+      return "—";
+    }
+    function frostWindow(spec, frostDate) {
+      if (!spec || !frostDate) return null;
+      var lo = addDaysToDate(frostDate, spec.lo * 7 * (spec.mode === "before" ? -1 : 1));
+      var hi = addDaysToDate(frostDate, spec.hi * 7 * (spec.mode === "before" ? -1 : 1));
+      if (hi < lo) { var t = lo; lo = hi; hi = t; }
+      return range(fromDay(lo), fromDay(hi));
+    }
+    function methodLabel(method) {
+      if (method === "transplant") return "Transplant";
+      if (method === "plants") return "Set out plants";
+      if (method === "cloves") return "Plant cloves";
+      if (method === "slips") return "Set out slips";
+      if (method === "seed-potato") return "Plant seed potatoes";
+      if (method === "crowns") return "Plant crowns";
+      if (method === "either") return "Seed or transplant";
+      return "Direct sow";
+    }
+    function kindForMethod(method) {
+      if (method === "transplant" || method === "plants" || method === "either") return "transplant";
+      if (method === "cloves" || method === "slips" || method === "seed-potato" || method === "crowns") return "clove";
+      return "sow";
+    }
+    function springCols(crop, regionId, lastFrost, firstFrost) {
+      var win = crop.spring[regionId];
+      var indoor = indoorWindow(win, crop.indoorWeeks);
+      var method = crop.springMethod;
+      var transplant = "—";
+      var sow = "—";
+      if (!win && crop.frostRel && lastFrost) {
+        win = frostWindow(crop.frostRel.spring, lastFrost);
+      }
+      if (win && win.type === "nr") {
+        return { indoor: "—", transplant: "Not recommended", sow: "Not recommended", indoorWin: null, transWin: null, sowWin: null, springWin: win };
+      }
+      if (method === "transplant" || method === "plants" || method === "cloves" || method === "slips" || method === "seed-potato" || method === "crowns") {
+        transplant = fmtWin(win);
+      } else if (method === "either") {
+        transplant = fmtWin(win);
+        sow = fmtWin(win);
+      } else {
+        sow = fmtWin(win);
+      }
+      if (!indoor && crop.indoorWeeks && win && win.type === "range") {
+        indoor = indoorWindow(win, crop.indoorWeeks);
+      }
+      return {
+        indoor: indoor ? fmtWin(indoor) : "—",
+        transplant: transplant,
+        sow: sow,
+        indoorWin: indoor,
+        transWin: (method === "sow") ? null : win,
+        sowWin: (method === "transplant" || method === "plants" || method === "cloves" || method === "slips" || method === "seed-potato" || method === "crowns") ? null : win,
+        springWin: win
+      };
+    }
+    function fallWin(crop, regionId, firstFrost) {
+      var fall = crop.fall ? crop.fall[regionId] : null;
+      if (fall) return fall;
+      if (crop.frostRel && crop.frostRel.fall && firstFrost) {
+        return frostWindow(crop.frostRel.fall, firstFrost);
+      }
+      return fall;
+    }
+    function actionsForMonth(crop, regionId, month, lastFrost, firstFrost) {
+      var cols = springCols(crop, regionId, lastFrost, firstFrost);
+      var fall = fallWin(crop, regionId, firstFrost);
+      var actions = [];
+      if (cols.indoorWin && inMonth(cols.indoorWin, month)) {
+        actions.push({ kind: "indoor", label: "Start indoors", detail: fmtWin(cols.indoorWin) });
+      }
+      if (cols.transWin && cols.transWin.type !== "nr" && inMonth(cols.transWin, month)) {
+        var tlabel = methodLabel(crop.springMethod);
+        if (crop.springMethod === "either") tlabel = "Transplant (or sow)";
+        actions.push({ kind: kindForMethod(crop.springMethod), label: tlabel, detail: "Spring " + fmtWin(cols.transWin) });
+      } else if (cols.sowWin && cols.sowWin.type !== "nr" && inMonth(cols.sowWin, month) && crop.springMethod !== "either") {
+        var slabel = "Direct sow";
+        if (!crop.spring[regionId] && crop.frostRel) slabel = "Direct sow (from your frost date)";
+        actions.push({ kind: "sow", label: slabel, detail: "Spring " + fmtWin(cols.sowWin) });
+      }
+      if (fall && fall.type !== "nr" && inMonth(fall, month)) {
+        var flabel;
+        if (crop.springMethod === "cloves") flabel = "Plant cloves";
+        else if (crop.springMethod === "seed-potato") flabel = "Plant seed potatoes";
+        else if (crop.name === "Onion") flabel = "Fall sow (seed)";
+        else if (crop.springMethod === "transplant" || crop.springMethod === "plants" || crop.springMethod === "either") flabel = "Fall transplant or sow";
+        else flabel = "Fall direct sow";
+        if (!crop.fall[regionId] && crop.frostRel) flabel += " (from your frost date)";
+        actions.push({ kind: kindForMethod(crop.springMethod === "cloves" || crop.springMethod === "seed-potato" || crop.springMethod === "crowns" ? crop.springMethod : (crop.springMethod === "transplant" || crop.springMethod === "either" || crop.springMethod === "plants" ? "transplant" : "sow")), label: flabel, detail: fmtWin(fall) });
+      }
+      return actions;
+    }
+    function weeksPhrase(lo, hi) {
+      var w1 = Math.round(lo / 7);
+      var w2 = Math.round(hi / 7);
+      if (w1 === w2) return "about " + w1 + " week" + (w1 === 1 ? "" : "s");
+      return "about " + w1 + "–" + w2 + " weeks";
+    }
+    function harvestText(crop) {
+      if (crop.harvestLo == null) return "Not published";
+      var days = crop.harvestLo === crop.harvestHi ? (String(crop.harvestLo) + " days") : (crop.harvestLo + "–" + crop.harvestHi + " days");
+      return days + " (" + weeksPhrase(crop.harvestLo, crop.harvestHi) + ")";
+    }
+    function harvestFromDate(crop, date) {
+      if (!date || crop.harvestLo == null) return "—";
+      var a = addDaysToDate(date, crop.harvestLo);
+      var b = addDaysToDate(date, crop.harvestHi);
+      var s = fmtJSDate(a) + (crop.harvestLo === crop.harvestHi ? "" : "–" + fmtJSDate(b));
+      if (crop.harvestNote) s += " (" + crop.harvestNote + ")";
+      return s;
+    }
+    function harvestFromSpringStart(crop, regionId) {
+      var win = crop.spring[regionId];
+      if (!win || (win.type !== "range" && win.type !== "after")) {
+        return "—";
+      }
+      var start = win.type === "after" ? win.date : win.start;
+      var date = toDay(start);
+      var prefix = win.type === "after" ? "After " : "If planted " + fmtDate(start) + ", ";
+      return prefix + "harvest " + harvestFromDate(crop, date);
+    }
+    function scaleAmt(spec, n) {
+      if (!spec) return "Not published";
+      var lo = spec.lo * n;
+      var hi = spec.hi * n;
+      var unit = spec.kind === "ft" ? "ft" : (spec.kind === "hills" ? "hills" : "plants");
+      var body = (lo === hi) ? (lo + " " + unit) : (lo + "–" + hi + " " + unit);
+      return body;
+    }
+    function amountText(crop, n) {
+      var fresh = scaleAmt(crop.perFresh, n);
+      var can = crop.perCan ? scaleAmt(crop.perCan, n) : "Not published";
+      var line = "Fresh: " + fresh;
+      if (can !== "Not published") line += ". If also canning or freezing: " + can + ".";
+      else if (!crop.perFresh) line = "Not published in Table 9.";
+      else line += ". Canning amount not published.";
+      return line;
+    }
+    function el(id) { return document.getElementById(id); }
+
+    function currentFrostDates() {
+      return {
+        last: parseInputDate(el("lastFrost").value),
+        first: parseInputDate(el("firstFrost").value)
+      };
+    }
+
+    function render() {
+      var regionId = el("region").value;
+      var month = parseInt(el("month").value, 10);
+      var people = parseInt(el("people").value, 10);
+      var region = REGIONS[regionId];
+      var frost = currentFrostDates();
+
+      el("regionHint").textContent = "AgriLife’s five gardening regions. " + region.cities + " are marked on the official EHT-056 map. Fayette County sits near the Region III / IV line. Amounts below are AgriLife’s per-person figures multiplied by " + people + ".";
+
+      el("frostGrid").innerHTML =
+        frostCell("USDA zone", region.usda) +
+        frostCell("Coldest night of a typical year (USDA zone)", region.minTemp) +
+        frostCell("Average January low (NOAA 1991–2020)", region.janLow) +
+        frostCell("Last spring frost", region.lastFrost) +
+        frostCell("First fall frost", region.firstFrost);
+      el("frostNote").textContent = region.note;
+
+      el("monthTitle").textContent = "Plant in " + MONTHS[month - 1] + " for a household of " + people;
+      el("amtHead").textContent = "Amount for " + people + (people === 1 ? " person" : " people");
+      el("listHint").textContent = "Days to harvest are from planting or transplanting (EHT-077 Table 9). Amounts are Table 9 “approximate planting per person,” scaled by household size. Fall dates marked “around” are the official average planting date. Highlighted rows are in season this month.";
+
+      var cards = el("cards");
+      cards.innerHTML = "";
+      var shown = 0;
+      CROPS.forEach(function (crop) {
+        var acts = actionsForMonth(crop, regionId, month, frost.last, frost.first);
+        if (!acts.length) return;
+        shown += 1;
+        var card = document.createElement("article");
+        card.className = "card";
+        var pills = acts.map(function (a) {
+          return '<span class="pill ' + a.kind + '">' + a.label + "</span>";
+        }).join(" ");
+        var details = acts.map(function (a) { return a.detail; }).join(" · ");
+        var extra = [];
+        extra.push(harvestText(crop));
+        var hw = harvestFromSpringStart(crop, regionId);
+        if (hw !== "—") extra.push(hw);
+        extra.push(amountText(crop, people));
+        if (crop.note) extra.push(crop.note);
+        if (crop.fallNote && acts.some(function (a) { return /Fall/.test(a.label); })) extra.push(crop.fallNote);
+        card.innerHTML = "<h3></h3><div class='actions'></div><p></p>";
+        card.querySelector("h3").textContent = crop.name;
+        card.querySelector(".actions").innerHTML = pills;
+        card.querySelector("p").textContent = details + " · " + extra.join(" · ");
+        cards.appendChild(card);
+      });
+      FRUITS.forEach(function (f) {
+        var fp = fruitPlant(f, regionId);
+        if (fp.m.indexOf(month) < 0) return;
+        shown += 1;
+        var card = document.createElement("article");
+        card.className = "card fruitcard";
+        card.innerHTML = "<h3></h3><div class='actions'><span class='pill fruit'>Fruit planting</span></div><p></p>";
+        card.querySelector("h3").textContent = f.name;
+        card.querySelector("p").textContent = fp.t + " · Years to first fruit: " + (f.years || "—");
+        cards.appendChild(card);
+      });
+      if (!shown) {
+        var empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "The official AgriLife regional tables do not list a planting date in " + MONTHS[month - 1] + " for this region. If you enter your frost dates, frost-relative crops such as okra may appear. You can also check the crop list below.";
+        cards.appendChild(empty);
+      }
+
+      var tbody = el("tbody");
+      tbody.innerHTML = "";
+      CROPS.forEach(function (crop) {
+        var cols = springCols(crop, regionId, frost.last, frost.first);
+        var fall = fallWin(crop, regionId, frost.first);
+        var tr = document.createElement("tr");
+        if (actionsForMonth(crop, regionId, month, frost.last, frost.first).length) tr.className = "this-month";
+        var indoorTxt = cols.indoor;
+        if (crop.indoorWeeks && cols.indoorWin) {
+          indoorTxt = fmtWin(cols.indoorWin) + " (" + crop.indoorWeeks[0] + "–" + crop.indoorWeeks[1] + " weeks before set-out)";
+        }
+        var transLabel = cols.transplant;
+        if (transLabel !== "—" && transLabel !== "Not recommended") {
+          if (crop.springMethod === "cloves") transLabel = "Cloves: " + transLabel;
+          if (crop.springMethod === "slips") transLabel = "Slips: " + transLabel;
+          if (crop.springMethod === "seed-potato") transLabel = "Seed potatoes: " + transLabel;
+          if (crop.springMethod === "plants") transLabel = "Plants: " + transLabel;
+          if (crop.springMethod === "crowns") transLabel = "Crowns: " + transLabel;
+        }
+        var fallTxt = fmtWin(fall);
+        if (!crop.fall[regionId] && crop.frostRel && crop.frostRel.fall) {
+          if (frost.first) fallTxt = fmtWin(fall) + " (from your first frost)";
+          else fallTxt = crop.frostRel.fall.lo + "–" + crop.frostRel.fall.hi + " weeks before first freeze (enter a frost date)";
+        }
+        var springSow = cols.sow;
+        if (!crop.spring[regionId] && crop.frostRel && crop.frostRel.spring) {
+          if (frost.last) springSow = fmtWin(cols.springWin) + " (from your last frost)";
+          else {
+            var md = crop.frostRel.spring.mode;
+            springSow = crop.frostRel.spring.lo + "–" + crop.frostRel.spring.hi + " weeks " + md + " frost-free date (enter a frost date)";
+          }
+        }
+        var td = [crop.name, indoorTxt, transLabel, springSow, fallTxt, harvestText(crop), harvestFromSpringStart(crop, regionId), amountText(crop, people)];
+        for (var i = 0; i < td.length; i++) {
+          var cell = document.createElement("td");
+          if (i === 0) cell.className = "crop";
+          cell.textContent = td[i];
+          tr.appendChild(cell);
+        }
+        tbody.appendChild(tr);
+      });
+      renderFruit();
+    }
+
+    function frostCell(k, v) {
+      return '<div class="frost-item"><div class="k">' + k + '</div><div class="v">' + v + "</div></div>";
+    }
+
+
+    var MN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    function dayNum(m, d) { return m * 100 + d; }
+    function winSpan(w) {
+      if (!w) return null;
+      if (w.type === "range" || w.type === "aroundTo") return { a: dayNum(w.start.m, w.start.d), b: dayNum(w.end.m, w.end.d), label: MN[w.start.m-1] + " " + w.start.d + " – " + MN[w.end.m-1] + " " + w.end.d };
+      if (w.type === "around") { return { a: dayNum(w.date.m, Math.max(1, w.date.d - 14)), b: dayNum(w.date.m, w.date.d + 14 > 28 ? 31 : w.date.d + 14), label: "around " + MN[w.date.m-1] + " " + w.date.d }; }
+      if (w.type === "after") return { a: dayNum(w.date.m, w.date.d), b: dayNum(w.date.m + 1 > 12 ? 12 : w.date.m + 1, w.date.d), label: "after " + MN[w.date.m-1] + " " + w.date.d };
+      if (w.type === "month") return { a: dayNum(w.m, 1), b: dayNum(w.m, 31), label: MN[w.m-1] };
+      return null;
+    }
+    function seasonCheck(crop, region, date) {
+      var spans = [];
+      [crop.spring && crop.spring[region], crop.fall && crop.fall[region]].forEach(function (w) { var sp = winSpan(w); if (sp) spans.push(sp); });
+      if (!spans.length) return { known: false };
+      var t = dayNum(date.getMonth() + 1, date.getDate());
+      for (var i = 0; i < spans.length; i++) {
+        var sp = spans[i];
+        var inside = sp.a <= sp.b ? (t >= sp.a && t <= sp.b) : (t >= sp.a || t <= sp.b);
+        if (inside) return { known: true, ok: true, label: sp.label };
+      }
+      var best = null, bestGap = 9999;
+      spans.forEach(function (sp) { var gap = sp.a - t; if (gap < 0) gap += 1300; if (gap < bestGap) { bestGap = gap; best = sp; } });
+      return { known: true, ok: false, next: best.label };
+    }
+
+
+    function guideMonths(w) {
+      if (!w) return [];
+      if (w.type === "range" || w.type === "aroundTo") { var o = [], m = w.start.m; for (var k = 0; k < 12; k++) { o.push(m); if (m === w.end.m) break; m = m % 12 + 1; } return o; }
+      if (w.type === "around" || w.type === "after") return [w.date.m];
+      if (w.type === "month") return [w.m];
+      return [];
+    }
+    function renderYearGuide() {
+      var body = el("yearGuide"); if (!body) return;
+      var region = el("region") ? el("region").value : "III";
+      var NM = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+      var months = NM.map(function () { return []; }), none = [];
+      CROPS.forEach(function (c) {
+        var ms = guideMonths(c.spring && c.spring[region]).concat(guideMonths(c.fall && c.fall[region]));
+        var seen = {};
+        var ht = c.harvestLo == null ? "" : " (" + (c.harvestLo === c.harvestHi ? c.harvestLo : c.harvestLo + "–" + c.harvestHi) + ")";
+        ms.forEach(function (m) { if (!seen[m]) { seen[m] = 1; months[m - 1].push(c.name + ht); } });
+        if (!ms.length) none.push(c.name);
+      });
+      body.innerHTML = "";
+      months.forEach(function (list, i) {
+        var tr = document.createElement("tr");
+        var th = document.createElement("td"); th.style.fontWeight = "700"; th.textContent = NM[i];
+        var td = document.createElement("td"); td.textContent = list.length ? list.join(", ") : "Nothing new to plant; tend and harvest";
+        var fm = [];
+        if (typeof FRUITS !== "undefined") FRUITS.forEach(function (f) { if (fruitPlant(f, region).m.indexOf(i + 1) >= 0) fm.push(f.name); });
+        var tf = document.createElement("td"); tf.textContent = fm.length ? fm.join(", ") : "—";
+        tr.appendChild(th); tr.appendChild(td); tr.appendChild(tf); body.appendChild(tr);
+      });
+      var note = el("yearGuideNote");
+      if (note) note.textContent = none.length ? ("Not shown because AgriLife times them from your frost dates or has no regional date here: " + none.join(", ") + ". Herbs are covered in their own section. Citrus outside the Valley, blueberries and loquats have no AgriLife planting month, so they are not in the fruit column.") : "Herbs are covered in their own section.";
+    }
+
+    /* Fruit & fruit trees — every value below is taken from the Texas A&M AgriLife sources listed in the fruit section.
+       "—" means AgriLife did not give a value in those sources. Month lists (m) are only the months the source names. */
+    var GEN = "Dec–Feb: AgriLife’s timing for most fruit trees in Texas (Hartmann, AgriLife Today 2026). The crop’s own fact sheet gives no date.";
+    var FRUITS = [
+      { name: "Peach", kind: "Tree",
+        plant: { all: { t: "Bare-root, December through early March while trees are dormant (EHT-022).", m: [12, 1, 2, 3] } },
+        vars: {
+          III: "Travis County (Austin) is in AgriLife’s 700-hour chill belt (range 550–850). County list, chill hours: Texstar 450; TexPrince, Hawthorne 550; La Feliciana, TexRoyal 600; Goldprince, Junegold, Juneprince, Southern Pearl, Suwanee 650; Bicentennial, Flavorcrest, Regal 700; Dixiland, Gala, Harvester 750.",
+          IV: "Harris County: about 350–450 chill hours on the south side, 450 downtown, 600 in Cypress. County list: Eva’s Pride 100–200; Tropic Beauty, Tropic Sweet 150; Tropic Snow 150–200; Maypride 175–200; Earligrande 200; Midpride 250; Red Baron 250–300; UFO 300; Tex King 400; Flordaking, Rio Grande 450.",
+          all: "Pick varieties within 100 chill hours of your local average (EHT-022). Low-chill zones (150–400 h): FlordaPrince, TropicPrince, TropicBeauty 150; Gulfking 350; Gulfprince 400. Medium (450–650 h): Flordaking, TexKing, Texstar 450; TexPrince 550; TexRoyal, La Feliciana 600; Junegold, Juneprince, Southern Pearl, Suwanee 650. High (700–1,000 h): Regal, Flavorich 700; GaLa, Harvester, Dixiland 750; Sentinel, Fireprince 850; Ranger, Surecrop 1,000. Ask your county Extension office for local chill hours." },
+        years: "3 (GC-320). A commercial crop in the 3rd or 4th year (EHT-022).",
+        harvest: { all: "Depends on variety; EHT-022 rates varieties by days before or after ‘Elberta’.", IV: "Harris County list: Tropic Snow early May, Maypride May, Tex King May–June, Rio Grande June–July, Red Baron mid-June to mid-July." },
+        fert: "Year 1: only if the tree makes 8–10 inches of growth by May, spread 1 cup of ammonium sulfate or nitrate at least 18 inches from the trunk. Year 2: 1 cup at the start of March, April, May and June (3-1-2 for the first one if soil pH is below 7.8, otherwise nitrogen only). Year 3: 2 cups each of those months. Stop if the tree is not actively growing (EHT-022)." },
+      { name: "Plum", kind: "Tree",
+        plant: { all: { t: "Planting is very similar to peaches (E-612): bare-root, December through early March while dormant.", m: [12, 1, 2, 3] } },
+        vars: {
+          III: "Travis County list, chill hours: Methley 150, Santa Rosa 400, Bruce 500, Robusto 500, Allred 600. Most plums need a second variety for pollination (E-612).",
+          IV: "Harris County list, chill hours: Gulf Beauty, Gulf Blaze, Inca, Methley 250; Gulf Rose 275; Segundo 450; Shirley 500; St. Luke 500–600; also Santa Rosa.",
+          all: "E-612: Methley (self-fruitful, adapted across Texas), Santa Rosa (popular across the state), Bruce (needs a pollinator such as Methley), Ozark Premiere (self-fruitful). Morris only where there are 800+ hours below 45°F. Plant two varieties that bloom together." },
+        years: "3 (GC-320).",
+        harvest: { all: "Methley late May–early June; Bruce about June 1; Morris early June; Santa Rosa and Ozark Premiere late June (E-612)." },
+        fert: "E-612 says plum culture is very similar to peaches, so follow the peach program." },
+      { name: "Apple", kind: "Tree",
+        plant: { all: { t: GEN, m: [12, 1, 2] } },
+        vars: {
+          II: "Texas’ most successful apple areas are the High Plains near Lubbock and the Davis Mountains (EHT-017). Over 400 chill hours: Fuji, Gala, Imperial Gala, Mollie’s Delicious, Mutsu, Pink Lady, Royal Gala.",
+          III: "Travis County list, chill hours: Anna 400, Mollie’s Delicious 450, Pink Lady 500, Fuji 600, Gala 600, Mutsu (Crispin) 600.",
+          IV: "Harris County list, chill hours: Dorsett Golden 100, Anna 200, Beni Shogun Fuji 500, Sundowner 500, Fuji, Gala, Irazu, Hudson’s Golden Gem 550, Granny Smith, Mutsu 600.",
+          all: "Choose a variety within 150 chill hours of your area (EHT-017). Over 400 hours: Fuji, Gala, Imperial Gala, Mollie’s Delicious, Mutsu, Pink Lady, Royal Gala. 400 hours or fewer: Anna (400) and Dorsett Golden (350)." },
+        years: "3–5, by rootstock: M9 3, MM106 or MM111 4, seedling 5 (GC-320).",
+        harvest: { all: "July to October in Texas, by variety; Anna late June, Dorsett Golden early July (EHT-017)." },
+        fert: "Soil-test first; lime if pH is low (apples want 6.5–7.0). Work in any needed phosphorus or potassium before planting. Small, frequent nitrogen every year, stopping by August 1. Plant two varieties with matching bloom (EHT-017)." },
+      { name: "Pear", kind: "Tree",
+        plant: { all: { t: GEN, m: [12, 1, 2] } },
+        vars: {
+          III: "Travis County list, chill hours. Asian: Shinseiki 250, Nijisseiki (20th Century) 300, Hosui 300, Shin Li 400, Chojuro 450, Shinko 450. European: Ayers 200, LeConte 300, Magness 400, Moonglow 400, Warren 600. Hybrids: Kieffer 200, Monterrey 300, Orient 350, Fan-Stil 400, Maxine 400.",
+          IV: "Harris County list, chill hours. Asian: Ya Lee 250, 20th Century 500. European: Baldwin 250, Southern Queen 300, Acres Home, Southern Bartlett, Tennessee 400, Ayers, Warren 600; also Hood.",
+          all: "EHT-023 zones. Zone 1, Hill Country and West Texas: Ayers, Warren, LeConte, Magness, Maxine, Moonglow, Orient, Kieffer; Asian Shinseiki, Nijisseiki, Chojuro, Hosui, Shinko, Shin Li. Zone 2, East Texas (high fire blight): Kieffer, Orient, Moonglow, Magness; Asian Shinko, Shin Li. Zone 3, Deep South Texas: Baldwin, Hood, Floridahome (trial); Asian Ya Li and Tsu Li (about 300 hours)." },
+        years: "5 (GC-320). Asian pears as early as the 4th season; some European hybrids 8–10 years (EHT-023).",
+        harvest: { all: "Asian pears late summer; European hybrids late summer through mid-fall (EHT-023)." },
+        fert: "No fertilizer in the planting hole. Small, frequent nitrogen, but don’t push growth; moderate vigor lowers fire blight (EHT-023)." },
+      { name: "Fig", kind: "Tree / bush",
+        plant: { all: { t: "Late winter or early spring, as dormant rooted cuttings (EHT-019). Shown here as Feb–Mar.", m: [2, 3] } },
+        vars: {
+          III: "No chill requirement (Travis County chill page). Travis County list: Alma, Celeste, LSU Purple, Texas Everbearing (Brown Turkey).",
+          IV: "Harris County list includes Banana, Celeste, Deanna, LSU Purple.",
+          all: "EHT-019 standard varieties: Alma (very frost-sensitive), Celeste (most cold-hardy fig tested in Texas), Texas Everbearing (less hardy than Celeste). Pick closed-eye types to limit dried fruit beetle." },
+        years: "2 (GC-320).",
+        harvest: { all: "First crop in late spring; many varieties bear a bigger crop late summer through fall (EHT-019)." },
+        fert: "Don’t fertilize at planting. Small, frequent nitrogen helps young and mature trees (EHT-019)." },
+      { name: "Persimmon (Oriental)", kind: "Tree",
+        plant: { all: { t: "Usually bought in early winter as bare-root plants (E-611). " + GEN, m: [12, 1, 2] } },
+        vars: {
+          III: "No chill requirement (Travis County chill page). Travis list. Non-astringent: Fuyu, Ichikikei Jiro, Izu, Suruga. Astringent: Eureka, Tane-nashi, Hachiya, Honan Red, Saijo, Tamopan, Chocolate, Fankio.",
+          IV: "Harris County list includes Eureka, Fuyu (200 chill hours), Giombo, Hiratanenashi, Ichikikijiro, Saijo, Suruga.",
+          all: "E-611: Eureka has been the best commercial variety in Texas; Hachiya is an outstanding Texas variety. Eureka and Fuyu pollinate others, so keep them away from varieties you want seedless." },
+        years: "—",
+        harvest: { all: "Usually ripens around the first fall frost (E-611).", IV: "Harris County: Eureka ripens in October and continues into late December." },
+        fert: "If needed, fertilize as new shoots emerge in early spring; fertilize less if shoots grow more than 3 feet. Too much fertilizer can make fruit drop (E-611)." },
+      { name: "Pomegranate", kind: "Shrub / small tree",
+        plant: { all: { t: GEN, m: [12, 1, 2] } },
+        vars: {
+          III: "No chill requirement (Travis County chill page). Travis list: Al-sirin-nar, Cloud, Fleschmans, Granada, Parfianka, Pink Satin, Russian 18, Salavatski, Spanish Sweet, Sumbar, Surh Anor, Wonderful.",
+          IV: "Harris County list includes Balgal, Cloud, Eversweet.",
+          all: "E-613: most fruiting types survive most winters in central, southern and southeastern Texas. For north central Texas, Al-sirin-nar, Salavatski and Russian 18 are under study. Wonderful is the main commercial variety but lacks cold hardiness." },
+        years: "3–4 (E-613).",
+        harvest: { all: "September for early varieties through October for late ones; about 6 months after bloom (E-613)." },
+        fert: "After growth starts, 1–2 cups of ammonium sulfate the first year, split into 3–4 feedings. About twice that the second year and three times the third. Then just enough for 12–18 inches of new growth (E-613)." },
+      { name: "Pecan", kind: "Tree (nut)",
+        plant: { all: { t: "December, January or February; as late as March in some cases, but earlier is better (Galveston County GC-101).", m: [12, 1, 2] } },
+        vars: {
+          III: "Travis County list. Type I: Caddo, Desirable, Oconee, Pawnee, Prilop. Type II: Elliott, Forkert, Kanza, Sioux. Plant both types for pollination.",
+          IV: "Harris County list includes Choctaw, Jackson, Moreland, Oconee, Pawnee, Sumner.",
+          I: "E-609: in the Panhandle and northern Texas, plant early-harvest varieties so fall freezes don’t hit the maturing nuts. Caddo, Pawnee and Lakota (Lakota marked for trial) appear on every regional list in E-609.",
+          all: "E-609 lists varieties by pecan region. Caddo, Pawnee and Lakota (Lakota marked for trial) appear on every regional list. Central and East Texas growers should watch scab risk on varieties flagged on the map. Plant Type I and Type II together." },
+        years: "4–7 (GC-320). GC-101: Desirable about 9 years, Choctaw about 8.",
+        harvest: { all: "Fall; E-609 notes the market season runs October to January." },
+        fert: "No fertilizer in the planting hole (GC-101). Nitrogen at budbreak in April and again in May and June. Young trees need zinc foliar sprays every 14–21 days from April budbreak until July (E-609)." },
+      { name: "Blackberry", kind: "Small fruit",
+        plant: { all: { t: "Dormant bare-root plants and rooted cuttings: mid to late winter. Tissue-culture plants: spring or fall (E-602). Shown here as Jan–Feb.", m: [1, 2] } },
+        vars: {
+          III: "Travis County list. Thorny: Brazos, Brison, Kiowa, Rosborough. Thornless: Apache, Arapaho, Natchez.",
+          IV: "Harris County list includes Apache, Arapahoe, Brison, Kiowa, Navaho, Ouachita, Rosborough, Shawnee.",
+          all: "Most need 300+ hours below 45°F; higher-chill varieties only in northern Texas. Varieties developed in Texas, such as Brazos and Brison, live longest (20+ years with care); Arkansas varieties such as Apache 5–10 years (E-602)." },
+        years: "1 (GC-320). Floricane types give a sizeable crop the 2nd year (E-602).",
+        harvest: { all: "Varies by variety; Brazos is usually the first to ripen in Texas. Growing thorny, thornless and primocane types extends the season (E-602)." },
+        fert: "Nitrogen in two splits: spring as buds break, and summer after harvest. Soil-test every 3 years; pH 4.5–7.5 is best, and above 8.0 causes iron chlorosis (E-602)." },
+      { name: "Blueberry (rabbiteye)", kind: "Small fruit",
+        plant: { all: { t: "— E-603 gives no planting month; see local nursery.", m: [] } },
+        vars: {
+          III: "Travis County lists blueberries among fruits limited by heat or soil pH in Austin. They need soil pH 4.0–5.5 (E-603).",
+          all: "Needs acid soil, pH 4.0–5.5; grown commercially in East Texas (E-603). E-603 varieties, chill hours: Prince, Woodard 350; Brightwell 400; Climax 450; Alapaha, Austin 500; Premier, Vernon 550; Powderblue 600; Tifblue 650; Ochlockonee 700. Plant pollenizers and pick within 150 hours of your area." },
+        years: "1–2 (GC-320).",
+        harvest: { all: "May through July in most of Texas, by variety (E-603)." },
+        fert: "No nitrogen until established. If thriving, ½–1 oz of 21-0-0 per plant in the first summer. From year 2: 1 oz per year of age, up to 8 oz. Use ammonium or urea forms, not nitrate. Feed in late winter to early budbreak and again after harvest (E-603)." },
+      { name: "Grapes (bunch and muscadine)", kind: "Vine",
+        plant: { all: { t: "Bunch grapes: February or March (Grape Arbors fact sheet). Muscadines: late winter after the danger of hard freezes (Muscadine fact sheet).", m: [2, 3] } },
+        vars: {
+          III: "Travis County list: Black Spanish (Le Noir), Champanel, Favorite, Southern Home (muscadine), Venus, Herbemont, Victoria Red, Blanc du Bois, Lake Emerald, Verdelet. Pierce’s disease is the main limit, so plant resistant varieties.",
+          IV: "Harris County list. Muscadines: Black Beauty, Darlene, Fry, Granny Val, Ison, Supreme, Sweet Jenny. Table grapes: Himrod, Flame Seedless.",
+          all: "Black Spanish and Champanel are the two bunch grapes adapted to all of Texas (Grape Arbors). Muscadines are native to East Texas, like slightly acid soil (about pH 6.0) and can’t be grown north of zone 7A (Muscadine fact sheet)." },
+        years: "2–3 (GC-320).",
+        harvest: { all: "Muscadines early August through September (Muscadine fact sheet)." },
+        fert: "Muscadines: 4-1-2 or 3-1-2, about 1 lb per year of vine age up to 4 lb. In years 1–2, give ¼ lb every two weeks in April–June. Keep it 18 inches from the trunk, and none in the planting hole (Muscadine fact sheet)." },
+      { name: "Strawberry", kind: "Grown as an annual",
+        plant: {
+          II: { t: "Mid-September to late October, under low tunnels or row cover (High Plains Low Tunnel Guide). Spring planting gets too hot.", m: [9, 10] },
+          I: { t: "Mid-September to late October, under low tunnels or row cover (High Plains Low Tunnel Guide). Spring planting gets too hot.", m: [9, 10] },
+          III: { t: "Mid-September to early November, as an annual (Travis County).", m: [9, 10, 11] },
+          IV: { t: "September and October are best; you can plant through early December (AgriLife Today 2026). In southeast and south Texas, wait until daytime highs average below 85°F (EHT-047).", m: [9, 10] },
+          V: { t: "September and October are best; you can plant through early December (AgriLife Today 2026). In south Texas, wait until daytime highs average below 85°F (EHT-047).", m: [9, 10] },
+          all: { t: "September and October are best; you can plant through early December (AgriLife Today 2026).", m: [9, 10] } },
+        vars: {
+          III: "Travis County list: Benicia, Camarosa, Camino Real, Chandler, Douglas, Festival, Oso Grande, Radiance, Seascape, Sequoia. Order plants by June or July for fall planting (EHT-047).",
+          all: "AgriLife recommends June-bearing Chandler or Camarosa, or day-neutral Albion or San Andreas (AgriLife Today 2026). Order by June or July for fall planting (EHT-047)." },
+        years: "The first spring after fall planting; GC-320 lists 3 months.",
+        harvest: { all: "Can start in February in south Texas and runs until it gets too hot, usually late May or June (AgriLife Today 2026).", III: "Mostly late February through early May (Travis County)." },
+        fert: "With no soil test, mix in 1 cup of an organic 4-1-2 or 3-1-2 (or ½ cup synthetic) per 25 sq ft before planting. Then small doses of liquid fertilizer every few weeks (Travis County)." },
+      { name: "Citrus", kind: "Subtropical tree",
+        plant: {
+          V: { t: "Fall to late winter, so roots establish before late-spring heat (Citrus fact sheet). Shown here as Sep–Feb.", m: [9, 10, 11, 12, 1, 2] },
+          all: { t: "Subtropical: wait until the threat of frost has passed (Hartmann, AgriLife Today 2026). AgriLife gives no month; plant after your last spring frost (see the frost section above).", m: [] } },
+        vars: {
+          I: "AgriLife’s citrus fact sheet covers coastal and southern Texas. Elsewhere, smaller types (calamondin, limes, kumquats, lemons, limequats) suit containers moved in for freezes.",
+          II: "AgriLife’s citrus fact sheet covers coastal and southern Texas. Elsewhere, smaller types (calamondin, limes, kumquats, lemons, limequats) suit containers moved in for freezes.",
+          III: "Marginal in Central Texas; plant on a southeast exposure out of northwest winds. Travis in-ground list: Improved Meyer lemon; satsumas Miho, Seto, Owari, Arctic Frost, Orange Frost; kumquats Nagami, Meiwa, Marumi.",
+          IV: "Freeze-prone areas should grow only cold-hardy types: kumquats, satsuma, tangerines, calamondin and some tangelos (Citrus fact sheet). The Harris County list includes satsumas Armstrong Early, Brown Select, Miho, Owari and Seto, plus Improved Meyer lemon and Meiwa and Nagami kumquats.",
+          V: "The Lower Rio Grande Valley is Texas’ commercial citrus area. Table 1 seasons: Navel Oct–Dec, Marrs Oct–Jan, Valencia Mar–Jun, Rio Red and Ruby Red grapefruit Oct–May, Satsuma Oct–Dec, Meyer lemon Aug–Mar." },
+        years: "Most budded trees bear a few fruit the 2nd year, but usually not until the 3rd (Citrus fact sheet); 2–3 (GC-320).",
+        harvest: { all: "Most types mature in fall; lemons, limes, kumquats and calamondin can fruit nearly year-round (Citrus fact sheet Table 1)." },
+        fert: "No fertilizer until new growth starts. Then monthly February–October. With an 8–13% nitrogen fertilizer, give 1 cup the 1st year, 2 the 2nd and 4 the 3rd; halve those amounts for 17–21% N. Mature trees: about 1 lb per inch of trunk diameter (under 15% N), ⅔ in February and the rest in May (Citrus fact sheet)." },
+      { name: "Jujube", kind: "Tree",
+        plant: { all: { t: GEN, m: [12, 1, 2] } },
+        vars: {
+          III: "Travis County list: Chico, Honey Jar, Li, Lang, Shanxi Li, Sherwood, Sugar Cane, Winter Delight.",
+          IV: "Harris County list includes Tiger Tooth, Li, So, Sherwood. Jujubes do better in arid areas than on the Gulf Coast (Jujube fact sheet).",
+          all: "Li (largest, best flavored) and Lang (most widely grown). Buy grafted plants, since neither comes true from seed (Jujube fact sheet)." },
+        years: "—",
+        harvest: { all: "Usually July and August (Jujube fact sheet)." },
+        fert: "Nitrogen only: 0.2 lb N per inch of trunk diameter, up to 1.0 lb, just before spring growth. In years 1–2, split it into thirds for April, May and June (Jujube fact sheet)." },
+      { name: "Loquat", kind: "Subtropical tree",
+        plant: { all: { t: "— No planting month found in AgriLife sources; see local nursery.", m: [] } },
+        vars: {
+          III: "No chill requirement. Travis County list: Oliver, Advance (dwarf), Champagne, Early Red, Eulalia, Golden Red, Moy Grande. Mature trees take 10°F, but flowers and fruit die below about 27°F; plant on a southeast exposure.",
+          all: "Travis County: loquats bloom late fall to early winter, so crops come only after mild winters. Most nursery trees are unnamed seedlings, so fruit quality varies." },
+        years: "—",
+        harvest: { all: "The fruit matures during the winter months (Travis County)." },
+        fert: "—" }
+    ];
+    function pickR(obj, region) { if (!obj) return null; return obj[region] != null ? obj[region] : (obj.all != null ? obj.all : null); }
+    function fruitPlant(f, region) { return pickR(f.plant, region) || { t: "—", m: [] }; }
+    function renderFruit() {
+      var body = el("fruitBody"); if (!body) return;
+      var region = el("region") ? el("region").value : "III";
+      var month = el("month") ? parseInt(el("month").value, 10) : 0;
+      var hint = el("fruitHint");
+      if (hint) hint.textContent = "Showing " + REGIONS[region].label + ". Region III shows the Travis County (Austin) list and Region IV the Harris County (Houston) list, the nearest AgriLife county lists to Carmine. For other regions, the statewide publications are shown. Highlighted rows are planting time in the month picked above.";
+      body.innerHTML = "";
+      FRUITS.forEach(function (f) {
+        var p = fruitPlant(f, region);
+        var tr = document.createElement("tr");
+        if (p.m.indexOf(month) >= 0) tr.className = "this-month";
+        var cells = [f.name, p.t, pickR(f.vars, region) || "—", f.years || "—", pickR(f.harvest, region) || "—", f.fert || "—"];
+        cells.forEach(function (txt, i) {
+          var td = document.createElement("td");
+          if (i === 0) { td.className = "crop"; td.innerHTML = ""; td.appendChild(document.createTextNode(txt)); var s = document.createElement("div"); s.style.fontWeight = "400"; s.style.fontSize = "0.78rem"; s.style.color = "#5c4e40"; s.textContent = f.kind; td.appendChild(s); }
+          else td.textContent = txt;
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+    }
+    function fruitSeason(f, region, date) {
+      var p = fruitPlant(f, region);
+      if (!p.m.length) return { known: false, text: p.t };
+      var mo = date.getMonth() + 1;
+      if (p.m.indexOf(mo) >= 0) return { known: true, ok: true, text: p.t };
+      var next = null;
+      for (var k = 1; k <= 12; k++) { var c = (mo - 1 + k) % 12 + 1; if (p.m.indexOf(c) >= 0) { next = c; break; } }
+      return { known: true, ok: false, next: MONTHS[next - 1], text: p.t };
+    }
+
+    function calcHarvest() {
+      var cropName = el("plantCrop").value;
+      var date = parseInputDate(el("plantDate").value);
+      if (cropName.indexOf("fruit:") === 0) {
+        var fbox = el("harvestResult");
+        var fruit = FRUITS.filter(function (f) { return "fruit:" + f.name === cropName; })[0];
+        if (!fruit || !date) { fbox.textContent = "Pick a crop and a planting date."; return; }
+        var freg = el("region") ? el("region").value : "III";
+        var fy = fruit.years || "—"; if (!/\.$/.test(fy)) fy += ".";
+        fbox.textContent = fruit.name + ": years to first fruit " + fy + " Harvest: " + (pickR(fruit.harvest, freg) || "—");
+        var fs = fruitSeason(fruit, freg, date);
+        var fw = document.createElement("div");
+        fw.style.marginTop = "8px"; fw.style.fontWeight = "700";
+        if (fs.known && !fs.ok) { fw.style.color = "#8a2f1f"; fw.textContent = "⚠ Not the right time to plant this in your region. Next good planting month: " + fs.next + ". (" + fs.text + ")"; }
+        else if (fs.known && fs.ok) { fw.style.color = "#3d6b2a"; fw.textContent = "✓ Good time to plant in your region. " + fs.text; }
+        else { fw.style.color = "#6b5a3a"; fw.textContent = "No AgriLife planting month for this fruit in your region. " + fs.text; }
+        fbox.appendChild(fw);
+        return;
+      }
+      var crop = CROPS.filter(function (c) { return c.name === cropName; })[0];
+      var box = el("harvestResult");
+      if (!crop || !date) {
+        box.textContent = "Pick a crop and a planting date.";
+        return;
+      }
+      box.textContent = crop.name + ": " + harvestText(crop) + ". If you plant or transplant on " + fmtJSDate(date) + ", expect harvest " + harvestFromDate(crop, date) + ".";
+      var regionEl = el("region");
+      var chk = seasonCheck(crop, regionEl ? regionEl.value : "III", date);
+      var warn = document.createElement("div");
+      warn.style.marginTop = "8px";
+      warn.style.fontWeight = "700";
+      if (chk.known && !chk.ok) { warn.style.color = "#8a2f1f"; warn.textContent = "⚠ Not the right time to plant this in your region. Next good planting window: " + chk.next + "."; box.appendChild(warn); }
+      else if (chk.known && chk.ok) { warn.style.color = "#3d6b2a"; warn.textContent = "✓ Good time to plant in your region (" + chk.label + ")."; box.appendChild(warn); }
+      else { warn.style.color = "#6b5a3a"; warn.textContent = "No regional planting window for this crop. If AgriLife times it from your frost dates, enter them above."; box.appendChild(warn); }
+    }
+
+    function init() {
+      var regionSel = el("region");
+      ["I", "II", "III", "IV", "V"].forEach(function (id) {
+        var opt = document.createElement("option");
+        opt.value = id;
+        opt.textContent = REGIONS[id].label;
+        regionSel.appendChild(opt);
+      });
+      var monthSel = el("month");
+      MONTHS.forEach(function (name, i) {
+        var opt = document.createElement("option");
+        opt.value = String(i + 1);
+        opt.textContent = name;
+        monthSel.appendChild(opt);
+      });
+      var peopleSel = el("people");
+      for (var n = 1; n <= 10; n++) {
+        var opt = document.createElement("option");
+        opt.value = String(n);
+        opt.textContent = n === 1 ? "1 person" : (n + " people");
+        peopleSel.appendChild(opt);
+      }
+      var cropSel = el("plantCrop");
+      CROPS.forEach(function (c) {
+        var opt = document.createElement("option");
+        opt.value = c.name;
+        opt.textContent = c.name;
+        cropSel.appendChild(opt);
+      });
+      var fg = document.createElement("optgroup");
+      fg.label = "Fruit and fruit trees (planting-time check)";
+      FRUITS.forEach(function (f) {
+        var opt = document.createElement("option");
+        opt.value = "fruit:" + f.name;
+        opt.textContent = f.name;
+        fg.appendChild(opt);
+      });
+      cropSel.appendChild(fg);
+      var now = new Date();
+      var saved = null;
+      var savedPeople = null;
+      try {
+        saved = localStorage.getItem("txPlantRegion");
+        savedPeople = localStorage.getItem("txPlantPeople");
+      } catch (e) {}
+      regionSel.value = (saved && REGIONS[saved]) ? saved : "III";
+      monthSel.value = String(now.getMonth() + 1);
+      peopleSel.value = savedPeople && +savedPeople >= 1 && +savedPeople <= 10 ? savedPeople : "2";
+      var y = now.getFullYear();
+      var mm = String(now.getMonth() + 1).padStart(2, "0");
+      var dd = String(now.getDate()).padStart(2, "0");
+      el("plantDate").value = y + "-" + mm + "-" + dd;
+      cropSel.value = "Tomato";
+
+      function onChange() {
+        try {
+          localStorage.setItem("txPlantRegion", regionSel.value);
+          localStorage.setItem("txPlantPeople", peopleSel.value);
+        } catch (e) {}
+        render();
+        calcHarvest();
+        renderYearGuide();
+      }
+      regionSel.addEventListener("change", onChange);
+      monthSel.addEventListener("change", render);
+      peopleSel.addEventListener("change", onChange);
+      el("lastFrost").addEventListener("change", render);
+      el("firstFrost").addEventListener("change", render);
+      el("calcHarvest").addEventListener("click", calcHarvest);
+      el("plantDate").addEventListener("change", calcHarvest);
+      el("plantCrop").addEventListener("change", calcHarvest);
+      render();
+      calcHarvest();
+      renderYearGuide();
+    }
+
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+    else init();
+
+    window.TXPlant = {
+      REGIONS: REGIONS,
+      CROPS: CROPS,
+      indoorWindow: indoorWindow,
+      actionsForMonth: actionsForMonth,
+      fmtWin: fmtWin,
+      scaleAmt: scaleAmt,
+      amountText: amountText,
+      harvestText: harvestText,
+      harvestFromDate: harvestFromDate,
+      frostWindow: frostWindow,
+      springCols: springCols,
+      D: D
+    };
+  })();
+  </script>
+</body>
+</html>
