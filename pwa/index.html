@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Texas Garden Planting Calendar — 290 Frontier</title>
+  <meta name="description" content="Texas planting calendar by Texas A&amp;M AgriLife gardening region: what to plant each month, how much to grow, harvest timing, and fruit and fruit trees. Works offline.">
+  <meta name="theme-color" content="#8a2f1f">
+  <meta name="application-name" content="TX Garden Calendar">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="TX Garden">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="brand">290 Frontier</div>
+      <h1>Texas Garden Planting Calendar</h1>
+      <p class="tagline">What to plant this month, how much to grow for your household, and when to expect a harvest — by Texas A&amp;M AgriLife gardening region.</p>
+    </header>
+
+    <div id="unlockBanner" class="unlock-banner" role="status" hidden></div>
+
+    <div class="app-bar" id="appBar">
+      <div class="app-status">
+        <span class="net-dot" id="netDot" aria-hidden="true"></span>
+        <span id="netStatus" role="status" aria-live="polite">Checking offline support…</span>
+      </div>
+      <div class="app-actions">
+        <button type="button" class="install-btn" id="installBtn" hidden>📲 Install App</button>
+        <span class="installed-tag" id="installedTag" hidden>✓ Installed</span>
+      </div>
+    </div>
+    <div class="install-help" id="installHelp" hidden>
+      <button type="button" class="close-x" id="installHelpClose" aria-label="Close install instructions">×</button>
+      <div id="installHelpBody"></div>
+    </div>
+
+    <nav class="jump" aria-label="Jump to section">
+      <a href="#controls">Region &amp; month</a>
+      <a href="#monthSec">This month</a>
+      <a href="#harvestSec">Harvest calculator</a>
+      <a href="#yearGuideSec">Year guide</a>
+      <a href="#cropListSec">Vegetables</a>
+      <a href="#herbsSec">Herbs</a>
+      <a href="#fruitSec">Fruit &amp; trees</a>
+      <a href="#soilSec">Soil</a>
+    </nav>
+
+    <div class="picker-bar" id="controls">
+      <div>
+        <label for="region">Gardening region</label>
+        <select id="region"></select>
+      </div>
+      <div>
+        <label for="month">Month</label>
+        <select id="month"></select>
+      </div>
+    </div>
+
+    <section class="controls finder-panel">
+      <div>
+        <label for="people">Household size</label>
+        <select id="people"></select>
+        <p class="lock-note" id="peopleLock" hidden>🔒 Household planner (1–10 people) is in the <a href="#householdPaywall">full unlock</a>.</p>
+      </div>
+      <div class="finder">
+        <label for="cropSearch">Find a crop</label>
+        <input type="search" id="cropSearch" placeholder="Search vegetables, herbs, fruit…" autocomplete="off" enterkeyhint="search">
+      </div>
+      <div class="finder-types" role="group" aria-label="Show crop types">
+        <button type="button" class="chip on" data-type="veg" aria-pressed="true">Vegetables</button>
+        <button type="button" class="chip on" data-type="herb" aria-pressed="true">Herbs</button>
+        <button type="button" class="chip on" data-type="fruit" aria-pressed="true">Fruit &amp; trees</button>
+      </div>
+      <p class="finder-count" id="finderCount" aria-live="polite"></p>
+      <p class="hint" id="regionHint"></p>
+    </section>
+
+    <section class="frost">
+      <h2>Frost and climate for this region</h2>
+      <div class="frost-grid" id="frostGrid"></div>
+      <p class="note" id="frostNote"></p>
+      <div class="frost-inputs">
+        <div>
+          <label for="lastFrost">Your last spring frost (optional)</label>
+          <input type="date" id="lastFrost">
+        </div>
+        <div>
+          <label for="firstFrost">Your first fall frost (optional)</label>
+          <input type="date" id="firstFrost">
+        </div>
+      </div>
+      <p class="hint">Enter dates for your place to unlock frost-relative crops such as okra and Chinese cabbage, which AgriLife lists as weeks before or after frost rather than by region. Leave blank to use only the official regional calendars. Suggested map isolines are shown above; they are not a substitute for your county’s dates.</p>
+    </section>
+
+    <section class="month" id="monthSec">
+      <h2 id="monthTitle">Plant this month</h2>
+      <div class="legend">
+        <span><span class="pill indoor">Start indoors</span> sow seed inside</span>
+        <span><span class="pill transplant">Transplant</span> set plants out</span>
+        <span><span class="pill sow">Direct sow</span> seed in the garden</span>
+        <span><span class="pill clove">Sets / slips / cloves</span></span>
+      </div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section class="planner" id="harvestSec">
+      <h2>Harvest date calculator</h2>
+      <p style="margin-top:0;">Uses AgriLife’s days-to-harvest range from the day you plant or transplant. Actual harvest varies with variety and weather.</p>
+      <div class="planner-row">
+        <div>
+          <label for="plantDate">If I plant or transplant on</label>
+          <input type="date" id="plantDate">
+        </div>
+        <div>
+          <label for="plantCrop">this crop</label>
+          <select id="plantCrop"></select>
+        </div>
+        <div>
+          <button type="button" id="calcHarvest" style="font:inherit;padding:8px 14px;border:0;border-radius:6px;background:#8a2f1f;color:#fff;cursor:pointer;">Estimate harvest</button>
+        </div>
+      </div>
+      <div class="planner-result" id="harvestResult"></div>
+      <div class="paywall-slot" data-gate="harvest"></div>
+    </section>
+
+    <section class="planner" id="yearGuideSec">
+      <h2>Month-by-month planting guide</h2>
+      <p>What to start each month in the region you picked above, with days to harvest in parentheses. From the same AgriLife planting windows used in the rest of the app. The fruit column comes from the fruit section below.</p>
+      <button type="button" class="print-btn" id="printGuide">🖨 Print this guide</button>
+      <div class="gated-body" id="yearGuideBody">
+      <div class="table-wrap"><table><thead><tr><th>Month</th><th>What to plant (days to harvest)</th><th>Fruit and fruit trees to plant</th></tr></thead><tbody id="yearGuide"></tbody></table></div>
+      <p id="yearGuideNote"></p>
+      </div>
+      <div class="paywall-slot" data-gate="guide"></div>
+    </section>
+
+    <section class="list" id="cropListSec" style="margin-top:8px;">
+      <h2>Crop list for the selected region and household</h2>
+      <p class="hint" style="margin-top:0;margin-bottom:12px;" id="listHint"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Crop</th>
+              <th>Start indoors</th>
+              <th>Transplant / sets</th>
+              <th>Direct sow (spring)</th>
+              <th>Fall planting</th>
+              <th>Days to harvest</th>
+              <th>If planted at start of spring window</th>
+              <th id="amtHead">Amount to plant</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="paywall-slot" data-gate="household" id="householdPaywall"></div>
+    </section>
+
+    <section class="herbs" id="herbsSec">
+      <h2>Culinary herbs that grow well in Texas</h2>
+      <p>From AgriLife’s <cite>Fall Vegetable Gardening Guide</cite> (EHT-056) and <cite>Growing Herbs in Texas</cite>. Most herbs do not have official regional planting calendars or per-person amounts in the vegetable tables, so those cells are left blank rather than filled in.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Herb</th>
+              <th>What AgriLife says</th>
+              <th>Planting notes (published only)</th>
+              <th>Days to harvest</th>
+              <th>Amount per person</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="crop">Basil</td>
+              <td>Easy from seed; tender — expect to lose it at the first frost.</td>
+              <td>Start seed indoors in early April, or sow in early spring. Space 12 inches. Prefers a protected sunny spot. (<cite>Growing Herbs in Texas</cite>)</td>
+              <td>Not published in the vegetable harvest table.</td>
+              <td>Not published.</td>
+            </tr>
+            <tr>
+              <td class="crop">Cilantro (coriander)</td>
+              <td>Easy from seed. Sow every few weeks for a steady supply of young leaves. Cool-season; heat makes it go to seed.</td>
+              <td>Direct-seed or transplant in late winter through early spring, and again in September and October for fall. Space about 4 inches. Soil pH 6–7; full sun. (AgriLife, cilantro as a Texas Superstar)</td>
+              <td>Often 35–45 days from sowing (same AgriLife article).</td>
+              <td>Not published.</td>
+            </tr>
+            <tr>
+              <td class="crop">Dill</td>
+              <td>One of the easiest herbs to grow from seed. Used in pickling and cooking.</td>
+              <td>EHT-056 lists dill among herbs that grow well in Texas; no statewide regional calendar date is published.</td>
+              <td>Not published.</td>
+              <td>Not published.</td>
+            </tr>
+            <tr>
+              <td class="crop">Parsley</td>
+              <td>Listed both as a vegetable (in the regional calendars and Table 9) and as a culinary herb. Italian (flat-leaf) and French (curly) types are named.</td>
+              <td>See the crop list above for regional dates. Seeds germinate slowly.</td>
+              <td>70–90 days (Table 9).</td>
+              <td>1–3 ft fresh or for canning (Table 9).</td>
+            </tr>
+            <tr>
+              <td class="crop">Chives</td>
+              <td>Smallest member of the onion family. Can be propagated by division or cuttings.</td>
+              <td>No official regional planting calendar in the vegetable tables.</td>
+              <td>Not published.</td>
+              <td>Not published.</td>
+            </tr>
+            <tr>
+              <td class="crop">Mint</td>
+              <td>Spearmint is the easiest; peppermint is harder. Tough and hardy; can be vigorous. Grows in shade or partial shade. Start from cuttings, roots, or transplants.</td>
+              <td>Plant perennials at the side of the garden so they don’t interfere with next year’s tilling. (EHT-056)</td>
+              <td>Not published.</td>
+              <td>Not published.</td>
+            </tr>
+            <tr>
+              <td class="crop">Oregano &amp; marjoram</td>
+              <td>Used in meats, pizza, soups, and stews. Several types of oregano are common in Texas.</td>
+              <td>Perennial herbs; plant at the side of the garden. No regional calendar date published.</td>
+              <td>Not published.</td>
+              <td>Not published.</td>
+            </tr>
+            <tr>
+              <td class="crop">Rosemary</td>
+              <td>Hardy; thrives in hot, dry climates. Several forms, including plants up to 4 feet tall.</td>
+              <td>Perennial; no regional calendar date published.</td>
+              <td>Not published.</td>
+              <td>Not published.</td>
+            </tr>
+            <tr>
+              <td class="crop">Sage</td>
+              <td>Doubles as a durable landscape plant. AgriLife says leaves should be dried before use.</td>
+              <td>Perennial; no regional calendar date published.</td>
+              <td>Not published.</td>
+              <td>Not published.</td>
+            </tr>
+            <tr>
+              <td class="crop">Thyme</td>
+              <td>Good ornamental in beds and rock gardens. AgriLife calls oregano and thyme basics of every herb garden.</td>
+              <td>Perennial; no regional calendar date published.</td>
+              <td>Not published.</td>
+              <td>Not published.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Tree fruits, berries, grapes, and pecans are not in AgriLife’s vegetable planting tables. They have their own section below, built from AgriLife fruit publications and county fruit-variety lists.</p>
+    </section>
+
+    <section class="fruit" id="fruitSec">
+      <h2>Fruit and fruit trees</h2>
+      <p>Planting time, chill hours, varieties, years to first fruit, harvest, and feeding for common Texas fruits. Everything comes from Texas A&amp;M AgriLife fruit publications and AgriLife county fruit lists (sources below). A dash (—) means AgriLife did not give a value, so none is filled in. Most fruit trees go in bare-root while dormant in winter; strawberries are planted in fall and grown as an annual.</p>
+      <div class="gated-body" id="fruitBodyWrap">
+      <p class="hint" id="fruitHint" style="margin-top:0;margin-bottom:12px;"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fruit</th>
+              <th>Best planting time (your region)</th>
+              <th>Chill hours and varieties for your region</th>
+              <th>Spacing, stock and care</th>
+              <th>Years to first fruit</th>
+              <th>Harvest season</th>
+              <th>Fertilizer notes</th>
+            </tr>
+          </thead>
+          <tbody id="fruitBody"></tbody>
+        </table>
+      </div>
+      <p style="margin-top:12px;"><strong>Chill hours</strong> are winter hours between about 32°F and 45°F. Peaches, plums, apples, pears and blueberries need a set number to bloom well, so choose varieties near your local average. Near the Region III / IV line, compare both lists and ask your county Extension office for local chill hours. Figs, persimmons, pomegranates, citrus and loquats have no chill requirement (Travis County chill page).</p>
+      </div>
+      <div class="paywall-slot" data-gate="fruit"></div>
+      <p><strong>Fruit sources (Texas A&amp;M AgriLife only)</strong></p>
+      <ol>
+        <li>Hartmann, T., in Russell, A., “When and how to plant fruit trees for ‘fruitful’ results,” <cite>AgriLife Today</cite>, Jan. 20, 2026 (Dec–Feb for most fruit trees; wait for frost to pass for citrus and other subtropicals). <a href="https://agrilifetoday.tamu.edu/2026/01/20/when-and-how-to-plant-fruit-trees-for-fruitful-results/">Article</a></li>
+        <li>Kamas, J., Stein, L. and Nesbitt, M., <cite>Texas Fruit and Nut Production: Peaches</cite>, EHT-022. <a href="https://aggie-horticulture.tamu.edu/fruit-nut/wp-content/uploads/sites/6/2015/04/peaches_2015.pdf">PDF</a></li>
+        <li>Stein, L., Kamas, J. and Nesbitt, M., <cite>Texas Fruit and Nut Production: Plums, Nectarines, Apricots, Cherries, Almonds and Prunus hybrids</cite>, E-612. <a href="https://aggie-horticulture.tamu.edu/fruit-nut/wp-content/uploads/sites/6/2015/04/plums_and_stone_fruit_2015.pdf">PDF</a></li>
+        <li><cite>Texas Fruit and Nut Production: Apples</cite>, EHT-017. <a href="https://aggie-horticulture.tamu.edu/fruit-nut/wp-content/uploads/sites/6/2015/04/apples_2015.pdf">PDF</a></li>
+        <li><cite>Texas Fruit and Nut Production: Pears</cite>, EHT-023. <a href="https://aggie-horticulture.tamu.edu/fruit-nut/wp-content/uploads/sites/6/2015/04/pears_2015.pdf">PDF</a></li>
+        <li><cite>Texas Fruit and Nut Production: Figs</cite>, EHT-019. <a href="https://aggie-horticulture.tamu.edu/fruit-nut/wp-content/uploads/sites/6/2015/04/figs_2015.pdf">PDF</a></li>
+        <li><cite>Texas Fruit and Nut Production: Persimmons</cite>, E-611. <a href="https://aggie-horticulture.tamu.edu/fruit-nut/wp-content/uploads/sites/6/2015/04/persimmons_2015.pdf">PDF</a></li>
+        <li><cite>Texas Fruit and Nut Production: Pomegranates</cite>, E-613. <a href="https://aggie-horticulture.tamu.edu/fruit-nut/wp-content/uploads/sites/6/2015/04/pomegranates_2015.pdf">PDF</a></li>
+        <li><cite>Texas Fruit and Nut Production: Pecans (Improved)</cite>, E-609. <a href="https://aggie-horticulture.tamu.edu/fruit-nut/wp-content/uploads/sites/6/2015/04/pecans_improved_2015.pdf">PDF</a></li>
+        <li><cite>Texas Fruit and Nut Production: Blackberries</cite>, E-602. <a href="https://aggie-horticulture.tamu.edu/fruit-nut/wp-content/uploads/sites/6/2015/04/blackberries_2015.pdf">PDF</a></li>
+        <li><cite>Texas Fruit and Nut Production: Blueberries</cite>, E-603. <a href="https://aggie-horticulture.tamu.edu/fruit-nut/wp-content/uploads/sites/6/2015/04/blueberries_2015.pdf">PDF</a></li>
+        <li>Aggie Horticulture fruit and nut fact sheets: <a href="https://aggie-horticulture.tamu.edu/fruit-nut/fact-sheets/jujube/">Jujube</a>; <a href="https://aggie-horticulture.tamu.edu/fruit-nut/fact-sheets/muscadine/">Muscadine</a>; McEachern, G.R., <a href="https://aggie-horticulture.tamu.edu/fruit-nut/fact-sheets/grape-arbors/">Grape Arbors</a>; Sauls, J., <a href="https://aggie-horticulture.tamu.edu/fruit-nut/fact-sheets/citrus/">Citrus</a> and <a href="https://aggie-horticulture.tamu.edu/fruit-nut/fact-sheets/citrus/table-1-common-texas-citrus-varieties/">Table 1, common Texas citrus varieties</a>.</li>
+        <li>Texas A&amp;M AgriLife Extension, Travis County: <a href="https://agrilifeextension.tamu.edu/wp-content/uploads/2025/01/Fruit-Varieties-for-Travis-County-2020.pdf">Fruit and Nut Varieties for Travis County</a>; <a href="https://travis-tx.tamu.edu/about-2/horticulture/edible-gardens-for-austin/fruits-and-nuts-for-austin/backyard-fruit-and-nut-production-tips/">Backyard Fruit and Nut Production Tips</a>; <a href="https://travis-tx.tamu.edu/about-2/horticulture/edible-gardens-for-austin/fruits-and-nuts-for-austin/chill-hour-requirements-for-austin/">Chill Hour Requirements for Austin</a>; <a href="https://travis-tx.tamu.edu/about-2/horticulture/edible-gardens-for-austin/fruits-and-nuts-for-austin/growing-strawberries-in-austin/">Growing Strawberries in Austin</a>.</li>
+        <li>Adams, W.D., et al., <cite>Recommended Fruit and Nut Varieties, Harris County and Vicinity</cite>, HC-GFS-06-008, Texas A&amp;M AgriLife Extension, Harris County. <a href="https://harris.agrilife.org/files/2025/02/fruitnut-2025.pdf">PDF</a></li>
+        <li>Texas AgriLife Extension, Galveston County: <cite>Guidelines for Planting Fruit Trees</cite>, GC-320, with the table of years to first fruit for Texas fruit crops (<a href="https://galveston.agrilife.org/files/2012/03/Guidelines-for-Planting-Fruit-Trees-in-Galveston-County-Pub.-CG-320.pdf">PDF</a>); <cite>Pecan Production Guidelines</cite>, GC-101 (<a href="https://galveston.agrilife.org/files/2012/03/Pecan-Production-Guidelines-for-Galveston-County-Publ.-GC-101.pdf">PDF</a>).</li>
+        <li>Strawberries: Russell, A., “7 tips for growing strawberries in Texas” (Hartmann), <cite>AgriLife Today</cite>, Oct. 20, 2026 (<a href="https://agrilifetoday.tamu.edu/2026/10/20/7-tips-for-growing-strawberries-in-texas/">article</a>); <cite>Commercial Strawberry Field Production in Texas</cite>, EHT-047 (<a href="https://aggie-horticulture.tamu.edu/wp-content/uploads/sites/6/2020/05/Production-Guide-for-Texas-Grown-Strawberries-1.pdf">PDF</a>); Wallace, R.W. and Webb, C.J., <cite>Low Tunnel Strawberry Guide for Home Gardeners on the Texas High Plains</cite> (<a href="https://aggie-horticulture.tamu.edu/wp-content/uploads/sites/6/2010/10/Low-Tunnel-Strawberry-Guide-for-Home-Gardeners-on-the-Texas-High-Plains-Final.pdf">PDF</a>).</li>
+      </ol>
+    </section>
+
+    <section class="soil" id="soilSec">
+      <h2>Fertilizer and soil</h2>
+      <p>From AgriLife’s <cite>Texas Home Vegetable Gardening Guide</cite> (EHT-077) and <cite>Fertilizing a Garden</cite> (Masabni). Get a soil test about every two years through your county Extension office, and follow that report when you have one. The rates below are the published general guidance when you do not have a test. Do not use lawn fertilizer on a garden.</p>
+      <div class="soil-grid">
+        <div class="soil-card">
+          <h3>Soil pH</h3>
+          <p>A slightly acid soil is desirable for most vegetables. The Texas Vegetable Growers Handbook says a pH of 6.0 to 7.0 is ideal for good plant growth, with lime often used to reach about 6.5 to 7.0. <cite>Fertilizing a Garden</cite> says soils with pH below 5.7 need lime. Raising or lowering pH should follow a soil test — over-applying sulfur or other acidifiers can harm plants.</p>
+        </div>
+        <div class="soil-card">
+          <h3>Preplant fertilizer</h3>
+          <p>EHT-077: on deep sandy soil, apply a complete fertilizer such as 5-10-10 or 6-12-12 at 1 to 2 pounds per 100 square feet. On clay, use 10-20-10 or 12-24-12 at 1 to 2 pounds per 100 square feet, a few days before planting, mixed into the soil.</p>
+          <p><cite>Fertilizing a Garden</cite> gives a similar untested-soil rule: 2 to 3 pounds of 10-20-10 per 100 square feet, using 2 pounds on sandy soil and 3 pounds on mostly clay. If a fall garden follows a well-fertilized spring garden, use about half that rate (1 to 2 pounds per 100 square feet). On alkaline soils, EHT-077 also recommends 1-20-0 (superphosphate) at 1 to 1½ pounds per 100 linear feet of row, 2 to 4 inches below the seed or transplant roots.</p>
+        </div>
+        <div class="soil-card">
+          <h3>Side-dress timing</h3>
+          <p>EHT-077: for most soils, 2 to 3 pounds of 21-0-0 (ammonium sulfate) per 100 linear feet of row, applied in the furrow and watered in. For tomatoes, peppers, and squash, make this application at first fruit set. Side-dress leafy crops such as cabbage and lettuce when they develop several sets of character leaves.</p>
+          <p><cite>Fertilizing a Garden</cite> also describes a general side-dress of about ½ cup of garden fertilizer for every 10 feet of row, sprinkled along the sides and watered in, especially on sandy soils or after heavy rain. The amount and timing still vary by vegetable.</p>
+        </div>
+        <div class="soil-card">
+          <h3>Transplant starter and manure</h3>
+          <p>For tomato, pepper, eggplant, and cabbage transplants, AgriLife recommends a starter solution: 2 tablespoons of garden fertilizer in 1 gallon of water, then 1 cup of the mix in the hole, allowed to soak in before setting the plant.</p>
+          <p>If you use barnyard manure, <cite>Fertilizing a Garden</cite> says 20 to 30 pounds per 100 square feet, worked in, and not fresh manure. EHT-056 says never use poultry manure on a fall garden. At planting in an herb bed, EHT-056 recommends a slow-release fertilizer at 2 pounds per 100 square feet, and warns against too much nitrogen.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sources">
+      <p><strong>Sources.</strong> Planting dates, per-person amounts, harvest days, and fertilizer notes in this calendar are taken from Texas A&amp;M AgriLife Extension publications. They were not invented or averaged from other websites. Local weather still varies, so check with your county Extension office before you plant.</p>
+      <ol>
+        <li>Spring planting windows: <cite>Spring Planting Guide for Vegetable Crops</cite>, Aggie Horticulture / Texas AgriLife Extension (Jerry Parsons archive). <a href="https://aggie-horticulture.tamu.edu/archives/parsons/earthkind/ekgarden.html">Archive page</a>.</li>
+        <li>Fall average planting dates, last optimum dates, USDA zone table, region map, and culinary herbs that grow well in Texas: Stein, L. and Masabni, J., <cite>Fall Vegetable Gardening Guide</cite>, EHT-056, Texas A&amp;M AgriLife Extension Service, 5/14. <a href="https://agrilifeextension.tamu.edu/wp-content/uploads/2025/04/Fall-Vegetable-Gardening-Guide-EHT-056-Fall.pdf">PDF</a>.</li>
+        <li>Frost isolines: Masabni, J., <cite>Texas Home Vegetable Gardening Guide</cite>, EHT-077, Figures 1 and 2. Frost-relative planting (weeks before or after frost): EHT-077 Table 8. Days to harvest, length of harvest, and approximate planting per person: EHT-077 Table 9. Fertilizer rates and side-dress timing: EHT-077. <a href="https://agrilifeextension.tamu.edu/library/gardening/texas-home-vegetable-gardening-guide/">Guide</a>.</li>
+        <li>Weeks needed to grow transplants: Janne, E.E. and Roberts, R.E., “Timely Tips on Starting Seedlings at Home,” Texas A&amp;M AgriLife Extension / Earth-Kind. Indoor-start windows are those weeks counted back from the official spring set-out dates. <a href="https://aggie-horticulture.tamu.edu/earthkind/landscape/starting-seedlings-at-home/">Article</a>.</li>
+        <li>Additional fertilizer, lime-below-pH-5.7, side-dress (½ cup per 10 feet), starter solution, and manure rates: Masabni, J., <cite>Fertilizing a Garden</cite>. <a href="https://agrilifeextension.tamu.edu/library/gardening/fertilizing/">Guide</a>. Soil pH 6.0–7.0 as a general ideal: Texas Vegetable Growers Handbook, Chapter III, AgriLife.</li>
+        <li>Basil indoor/early-spring sowing: <cite>Growing Herbs in Texas</cite>, Texas A&amp;M AgriLife Extension Service. <a href="https://agrilifeextension.tamu.edu/wp-content/uploads/2025/05/growingherbsintexas_4.pdf">PDF</a>.</li>
+        <li>Cilantro planting windows, pH 6–7, and 35–45 days to harvest: Texas A&amp;M AgriLife Extension Service coverage of cilantro as a Texas Superstar plant.</li>
+        <li>Average January lows: NOAA NCEI 1991–2020 Climate Normals, via <a href="https://www.currentresults.com/Weather/Texas/temperature-january.php">Current Results</a>. The USDA zone figure is the average coldest night of the year, not a typical winter night.</li>
+        <li>Travis County 10-year average frost dates (example only, for Central Texas): Leander, P.G., Vegetable Garden Planting Guide, Texas A&amp;M AgriLife Extension Service, January 2025.</li>
+      </ol>
+      <p class="disclaimer">A 290 Frontier prototype for Texas home gardeners. Not an official AgriLife product. “Jay 1” in the spring guide for Southern peas in Region I is treated as May 1, which matches the north-to-south pattern of the rest of that row. Collards share a Table 9 line with kale (“Collard (Kale)”). Fruit planting months shown as “Dec–Feb” for apple, pear, persimmon, pomegranate and jujube use AgriLife’s statewide advice for most fruit trees, because those crops’ own fact sheets give no date.</p>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+  <script src="./pwa-install.js"></script>
+</body>
+</html>
