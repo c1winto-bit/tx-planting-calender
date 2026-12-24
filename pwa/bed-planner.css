@@ -127,3 +127,5 @@
   body.printing-bed .bp-summary tr { break-inside: avoid; page-break-inside: avoid; background: #fff; }
   body.printing-bed .bp-intro, body.printing-bed #bedPlannerSec > h2 { display: none !important; }
 }
+/* Legend under the bed grid: explains the short plant counts inside each square */
+.bp-grid-legend { text-align: center; margin: 2px 0 6px; }

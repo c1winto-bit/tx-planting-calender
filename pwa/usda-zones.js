@@ -70,6 +70,14 @@
     if (p.length !== 3) return "";
     return MONTHS[parseInt(p[1], 10) - 1] + " " + parseInt(p[2], 10);
   }
+  /* January first-fall frost is the next winter, after last spring frost of the same year. */
+  function firstFallMD(v) {
+    var s = dateToMD(v);
+    if (!s) return s;
+    var p = String(v).split("-");
+    if (p.length === 3 && parseInt(p[1], 10) === 1) return s + " (following Jan)";
+    return s;
+  }
   function fire(elm) {
     if (!elm) return;
     var ev;
@@ -321,7 +329,7 @@
     extra.innerHTML =
       '<div class="frost-item usda-highlight"><div class="k">Your location</div><div class="v">' + esc(loc) + "</div></div>" +
       '<div class="frost-item"><div class="k">Local last spring frost (NOAA 1991–2020 median, 32°F)</div><div class="v">' + esc(lf ? dateToMD(lf) : "—") + (state.frostEdited ? " (your date)" : "") + "</div></div>" +
-      '<div class="frost-item"><div class="k">Local first fall frost (NOAA 1991–2020 median, 32°F)</div><div class="v">' + esc(ff ? dateToMD(ff) : "—") + (state.frostEdited ? " (your date)" : "") + "</div></div>";
+      '<div class="frost-item"><div class="k">Local first fall frost (NOAA 1991–2020 median, 32°F)</div><div class="v">' + esc(ff ? firstFallMD(ff) : "—") + (state.frostEdited ? " (your date)" : "") + "</div></div>";
     void last; void regionId;
   }
 
@@ -338,7 +346,7 @@
     var lf = el("lastFrost").value, ff = el("firstFrost").value;
     if (lf || ff) {
       txt += "Planting windows for frost-relative crops (such as okra and Chinese cabbage) are timed from your local frost dates" +
-        (lf ? ": last spring frost " + dateToMD(lf) : "") + (lf && ff ? ", " : "") + (ff ? "first fall frost " + dateToMD(ff) : "") + ". ";
+        (lf ? ": last spring frost " + dateToMD(lf) : "") + (lf && ff ? ", " : "") + (ff ? "first fall frost " + firstFallMD(ff) : "") + ". ";
     }
     return txt;
   }

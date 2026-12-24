@@ -45,7 +45,7 @@ No build step is needed: `pwa/` is already plain HTML, CSS and JavaScript.
   `capacitor://localhost`; service workers need a secure context, and the files are already
   in the bundle, so offline use works either way. If a service worker ever misbehaves in the
   native shell, skip registering it there by checking `window.Capacitor` in `pwa-install.js`.
-- **Saved settings:** region, household size and the $7.99 unlock are kept in `localStorage`.
+- **Saved settings:** region, household size and the $9.99 unlock are kept in `localStorage`.
   They persist inside the native WebView on the same device.
 
 ## Things to decide before a store submission

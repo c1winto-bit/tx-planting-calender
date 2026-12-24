@@ -21,48 +21,48 @@ var PALETTE = [
   ["lima-bush", "Beans, lima bush", "Lima bush", "🫘", 4, "#a3c46b", "veg", "Warm soil; give limas a little more room."],
   ["lima-pole", "Beans, lima pole", "Lima pole", "🫘", 8, "#93b85e", "veg", "Needs a trellis; plant on the north side."],
   ["beets", "Beets", "Beets", "🟣", 9, "#b5566b", "veg", "Each seed cluster can sprout several plants; thin."],
-  ["broccoli", "Broccoli", "Broccoli", "🥦", 1, "#4f8a45", "veg", "One transplant per square."],
-  ["brussels", "Brussels sprouts", "Brussels", "🥬", 1, "#5d9a4e", "veg", "One transplant per square; long season."],
-  ["cabbage", "Cabbage", "Cabbage", "🥬", 1, "#7fb36a", "veg", "One transplant per square."],
-  ["cabbage-cn", "Cabbage, Chinese", "Napa", "🥬", 1, "#a6c97a", "veg", "One plant per square."],
+  ["broccoli", "Broccoli", "Broccoli", "🥦", 1, "#4f8a45", "veg", "One transplant per sq ft."],
+  ["brussels", "Brussels sprouts", "Brussels", "🥬", 1, "#5d9a4e", "veg", "One transplant per sq ft; long season."],
+  ["cabbage", "Cabbage", "Cabbage", "🥬", 1, "#7fb36a", "veg", "One transplant per sq ft."],
+  ["cabbage-cn", "Cabbage, Chinese", "Napa", "🥬", 1, "#a6c97a", "veg", "One plant per sq ft."],
   ["carrots", "Carrots", "Carrots", "🥕", 16, "#e08a3c", "veg", "Loose, rock-free soil; keep evenly moist."],
-  ["cauliflower", "Cauliflower", "Caulifl.", "🥦", 1, "#c9c39a", "veg", "One transplant per square."],
+  ["cauliflower", "Cauliflower", "Caulifl.", "🥦", 1, "#c9c39a", "veg", "One transplant per sq ft."],
   ["chard", "Swiss chard", "Chard", "🥬", 4, "#c0504d", "veg", "Cut outer leaves for a long harvest."],
-  ["collards", "Collards", "Collards", "🥬", 1, "#3f7040", "veg", "One plant per square."],
+  ["collards", "Collards", "Collards", "🥬", 1, "#3f7040", "veg", "One plant per sq ft."],
   ["corn", "Corn, sweet", "Corn", "🌽", 4, "#e3c04a", "veg", "Plant in a block, not a single row, for pollination."],
-  ["cucumber", "Cucumber", "Cucumber", "🥒", 2, "#5aa36b", "veg", "2 per square on a trellis; sprawling vines take 1 plant per 2 squares."],
-  ["eggplant", "Eggplant", "Eggplant", "🍆", 1, "#7a5a9a", "veg", "One transplant per square."],
+  ["cucumber", "Cucumber", "Cucumber", "🥒", 2, "#5aa36b", "veg", "2 per sq ft on a trellis; sprawling vines take 1 plant per 2 sq ft."],
+  ["eggplant", "Eggplant", "Eggplant", "🍆", 1, "#7a5a9a", "veg", "One transplant per sq ft."],
   ["garlic", "Garlic (cloves)", "Garlic", "🧄", 9, "#d8cbb0", "veg", "Plant cloves point up, about 2 in. deep."],
   ["kohlrabi", "Kohlrabi", "Kohlrabi", "🥬", 4, "#9fbf8a", "veg", "Harvest when bulbs are about 2–3 in."],
   ["lettuce", "Lettuce", "Lettuce", "🥬", 4, "#8fc46a", "veg", "Leaf types; cut-and-come-again."],
-  ["cantaloupe", "Cantaloupe (muskmelon)", "Melon", "🍈", 0.5, "#d8a85a", "veg", "Vines spread: 1 plant per 2 squares (or train on a trellis)."],
+  ["cantaloupe", "Cantaloupe (muskmelon)", "Melon", "🍈", 0.5, "#d8a85a", "veg", "Vines spread: 1 plant per 2 sq ft (or train on a trellis)."],
   ["mustard", "Mustard", "Mustard", "🥬", 9, "#7fae4a", "veg", "Cool-season greens; harvest young leaves."],
-  ["okra", "Okra", "Okra", "🌿", 1, "#6b9a3a", "veg", "One plant per square; warm soil."],
-  ["onion", "Onion", "Onion", "🧅", 16, "#c9a25a", "veg", "16 per square for green/bunching onions; about 9 for big bulbs."],
+  ["okra", "Okra", "Okra", "🌿", 1, "#6b9a3a", "veg", "One plant per sq ft; warm soil."],
+  ["onion", "Onion", "Onion", "🧅", 16, "#c9a25a", "veg", "16 per sq ft for green/bunching onions; about 9 for big bulbs."],
   ["parsley-v", "Parsley", "Parsley", "🌿", 4, "#4f9a4a", "veg", "Slow to sprout; keep seed bed moist."],
   ["peas", "Peas, English", "Peas", "🫛", 8, "#6fb35a", "veg", "Give peas a trellis or netting."],
   ["peas-south", "Peas, Southern", "S. peas", "🫛", 4, "#86a84a", "veg", "Bush types; warm soil."],
-  ["pepper", "Pepper", "Pepper", "🫑", 1, "#d0553a", "veg", "One transplant per square."],
+  ["pepper", "Pepper", "Pepper", "🫑", 1, "#d0553a", "veg", "One transplant per sq ft."],
   ["potato", "Potato, Irish", "Potato", "🥔", 4, "#b08a5a", "veg", "Hill soil as plants grow."],
-  ["sweet-potato", "Potato, sweet (slips)", "Sw. potato", "🍠", 1, "#c4704a", "veg", "Vines spread; one slip per square."],
-  ["pumpkin", "Pumpkin", "Pumpkin", "🎃", 0.5, "#e08a2c", "veg", "Vines spread: 1 plant per 2 squares (or grow on a strong trellis)."],
+  ["sweet-potato", "Potato, sweet (slips)", "Sw. potato", "🍠", 1, "#c4704a", "veg", "Vines spread; one slip per sq ft."],
+  ["pumpkin", "Pumpkin", "Pumpkin", "🎃", 0.5, "#e08a2c", "veg", "Vines spread: 1 plant per 2 sq ft (or grow on a strong trellis)."],
   ["radish", "Radish", "Radish", "🔴", 16, "#d0465a", "veg", "Fast crop; sow a few squares every couple of weeks."],
   ["spinach", "Spinach", "Spinach", "🥬", 9, "#3f7a3a", "veg", "Cool-season; harvest outer leaves."],
-  ["squash-sum", "Squash, summer", "Sum. squash", "🥒", 0.5, "#d9c23c", "veg", "Bush plants are large: 1 plant per 2 squares."],
-  ["squash-win", "Squash, winter", "Win. squash", "🎃", 0.5, "#c99a3a", "veg", "Vines spread: 1 plant per 2 squares (or train on a trellis)."],
-  ["tomato", "Tomato", "Tomato", "🍅", 1, "#d0402c", "veg", "1 per square with a cage or stake; sprawling plants take 2 squares."],
+  ["squash-sum", "Squash, summer", "Sum. squash", "🥒", 0.5, "#d9c23c", "veg", "Bush plants are large: 1 plant per 2 sq ft."],
+  ["squash-win", "Squash, winter", "Win. squash", "🎃", 0.5, "#c99a3a", "veg", "Vines spread: 1 plant per 2 sq ft (or train on a trellis)."],
+  ["tomato", "Tomato", "Tomato", "🍅", 1, "#d0402c", "veg", "1 per sq ft with a cage or stake; sprawling plants take 2 sq ft."],
   ["turnip-gr", "Turnip greens", "Turnip gr.", "🥬", 9, "#6fa04a", "veg", "Harvest greens young."],
   ["turnip-rt", "Turnip roots", "Turnip", "🥬", 9, "#9ab06a", "veg", "Thin for good roots."],
-  ["watermelon", "Watermelon", "Watermel.", "🍉", 0.5, "#4f9a55", "veg", "Vines spread: 1 plant per 2 squares."],
+  ["watermelon", "Watermelon", "Watermel.", "🍉", 0.5, "#4f9a55", "veg", "Vines spread: 1 plant per 2 sq ft."],
   ["basil", "Basil", "Basil", "🌿", 4, "#5aa050", "herb", "Tender; plant after frost danger."],
   ["cilantro", "Cilantro (coriander)", "Cilantro", "🌿", 4, "#6fb060", "herb", "Cool-season; sow every few weeks."],
   ["dill", "Dill", "Dill", "🌿", 4, "#8fbf5a", "herb", "Tall; put on the north side."],
   ["parsley", "Parsley (herb)", "Parsley", "🌿", 4, "#4f9a4a", "herb", "Slow to sprout; keep moist."],
   ["chives", "Chives", "Chives", "🌿", 9, "#7fae6a", "herb", "Clumps; perennial."],
   ["mint", "Mint", "Mint", "🌿", 4, "#4fa080", "herb", "Spreads aggressively — many gardeners grow mint in a pot."],
-  ["oregano", "Oregano & marjoram", "Oregano", "🌿", 1, "#8a9a5a", "herb", "Perennial; one plant per square."],
-  ["rosemary", "Rosemary", "Rosemary", "🌿", 1, "#5a7a6a", "herb", "Shrubby perennial; one plant per square."],
-  ["sage", "Sage", "Sage", "🌿", 1, "#8a9a8a", "herb", "Perennial; one plant per square."],
+  ["oregano", "Oregano & marjoram", "Oregano", "🌿", 1, "#8a9a5a", "herb", "Perennial; one plant per sq ft."],
+  ["rosemary", "Rosemary", "Rosemary", "🌿", 1, "#5a7a6a", "herb", "Shrubby perennial; one plant per sq ft."],
+  ["sage", "Sage", "Sage", "🌿", 1, "#8a9a8a", "herb", "Perennial; one plant per sq ft."],
   ["thyme", "Thyme", "Thyme", "🌿", 4, "#9a8a6a", "herb", "Low perennial."]
 ];
 var BY_ID = {};
@@ -84,7 +84,18 @@ var HERB_MONTHS = { basil: [3, 4], cilantro: [1, 2, 3, 4, 9, 10] };
 
 function $(id) { return document.getElementById(id); }
 function esc(t) { return String(t).replace(/[&<>"']/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]; }); }
-function perLabel(per) { return per === 0.5 ? "1/2 sq" : per + "/sq"; }
+/* Clear wording: "9 plants per sq ft", "1 plant per sq ft", "1 plant per 2 sq ft". */
+function perLabel(per) {
+  if (per === 0.5) return "1 plant per 2 sq ft";
+  if (per === 1) return "1 plant per sq ft";
+  return per + " plants per sq ft";
+}
+/* Short form for the small 1x1 ft grid cells (the legend under the grid says counts are plants per 1x1 ft square). */
+function perCellLabel(per) {
+  if (per === 0.5) return "1 per 2 sq ft";
+  if (per === 1) return "1 plant";
+  return per + " plants";
+}
 function uid() { return "b" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 function clamp(n, lo, hi) { n = Math.round(+n || lo); return Math.max(lo, Math.min(hi, n)); }
 
@@ -205,7 +216,7 @@ function renderSize() {
   else {
     note.hidden = false;
     note.innerHTML = (lockedView ? "This extra bed is saved, but viewing and editing more than one bed is part of the full unlock. " : "") +
-      "🔒 The starter 4×4 bed is free. Larger and custom bed sizes, multiple saved beds, and Print / Save PDF are in the <a href='#bpPaywall'>full unlock ($7.99)</a>.";
+      "🔒 The starter 4×4 bed is free. Larger and custom bed sizes, multiple saved beds, and Print / Save PDF are in the <a href='#bpPaywall'>full unlock ($9.99)</a>.";
   }
 }
 
@@ -277,9 +288,9 @@ function renderGrid() {
       btn.setAttribute("data-i", String(i));
       if (crop) {
         btn.style.setProperty("--bp-tint", crop.color + "66");
-        btn.innerHTML = "<span class='bp-ico' aria-hidden='true'>" + crop.icon + "</span><span class='bp-lbl'>" + esc(crop.short) + "</span><span class='bp-cnt'>" + perLabel(crop.per) + "</span>";
+        btn.innerHTML = "<span class='bp-ico' aria-hidden='true'>" + crop.icon + "</span><span class='bp-lbl'>" + esc(crop.short) + "</span><span class='bp-cnt'>" + perCellLabel(crop.per) + "</span>";
       }
-      btn.setAttribute("aria-label", "Row " + (r + 1) + ", column " + (c + 1) + ": " + (crop ? crop.name : "empty"));
+      btn.setAttribute("aria-label", "Row " + (r + 1) + ", column " + (c + 1) + ": " + (crop ? crop.name + ", " + perLabel(crop.per) : "empty"));
       if (lockedView) btn.disabled = true;
       grid.appendChild(btn);
     }
@@ -316,7 +327,7 @@ function renderSummary() {
     var tr = document.createElement("tr");
     tr.innerHTML = "<td class='bp-name'><span class='bp-dot' style='background:" + c.color + "88'></span>" + c.icon + " " + esc(c.name) + (s === true ? " <span class='bp-season' style='font-size:.66rem;background:var(--green);color:#fff;border-radius:999px;padding:1px 6px;font-family:Segoe UI,system-ui,sans-serif;font-weight:700'>In season</span>" : "") + "</td>" +
       "<td class='num' data-label='Squares used'>" + n + "</td>" +
-      "<td class='num' data-label='Plants per square'>" + (c.per === 0.5 ? "1 per 2 sq" : c.per) + "</td>" +
+      "<td class='num' data-label='Plants per sq ft'>" + perLabel(c.per) + "</td>" +
       "<td class='num' data-label='Plants / seeds needed'>" + plants + "</td>" +
       "<td data-label='Spacing & planting note'>" + esc(c.note) + "</td>";
     body.appendChild(tr);
@@ -331,7 +342,7 @@ function renderPaywall() {
   var slot = $("bpPaywall");
   if (isUnlocked()) { slot.innerHTML = ""; return; }
   if (slot.firstChild) return;
-  slot.innerHTML = "<div class='paywall'><h3>Unlock bigger beds, more beds, and printing, $7.99, one time</h3>" +
+  slot.innerHTML = "<div class='paywall'><h3>Unlock bigger beds, more beds, and printing, $9.99, one time</h3>" +
     "<p>The starter 4×4 bed is free. The full unlock adds 4×8, 4×12, 3×6 and custom bed sizes, as many saved beds as you like, and Print / Save PDF, along with the household planner, fruit guide, harvest estimates and year-round guide.</p>" +
     "<div class='pw-actions'><a class='pw-btn primary' href='" + STRIPE_URL + "'>Unlock now</a>" +
     "<button type='button' class='pw-btn secondary bp-have'>I already have a code</button></div>" +
@@ -443,6 +454,7 @@ function buildSection() {
       "<p class='bp-selected' id='bpSelected' aria-live='polite'></p>" +
     "</div>" +
     "<div class='bp-grid-scroll' id='bpGridScroll'><div class='bp-grid' id='bpGrid' role='grid'></div></div>" +
+    "<p class='bp-season-note bp-grid-legend' id='bpGridLegend'>Counts in each square show plants per 1×1 ft square (“1 per 2 sq ft” = 1 plant needs 2 squares).</p>" +
     "<div class='bp-tools'>" +
       "<button type='button' class='bp-btn' id='bpErase' aria-pressed='false'>⌫ Erase</button>" +
       "<button type='button' class='bp-btn' id='bpUndo'>↶ Undo</button>" +
@@ -450,9 +462,9 @@ function buildSection() {
       "<button type='button' class='bp-btn primary' id='bpPrint'>🖨 Print / Save PDF</button>" +
     "</div>" +
     "<h3>Planting summary</h3>" +
-    "<div class='table-wrap bp-summary-wrap'><table class='bp-summary'><thead><tr><th>Crop</th><th class='num'>Squares used</th><th class='num'>Plants per square</th><th class='num'>Plants / seeds needed</th><th>Spacing &amp; planting note</th></tr></thead><tbody id='bpSummaryBody'></tbody></table></div>" +
+    "<div class='table-wrap bp-summary-wrap'><table class='bp-summary'><thead><tr><th>Crop</th><th class='num'>Squares used</th><th class='num'>Plants per sq ft</th><th class='num'>Plants / seeds needed</th><th>Spacing &amp; planting note</th></tr></thead><tbody id='bpSummaryBody'></tbody></table></div>" +
     "<p class='bp-totals' id='bpTotals'></p>" +
-    "<p class='bp-season-note'>Plants-per-square counts follow the standard square-foot gardening spacing chart. “1/2 sq” means one plant needs two squares.</p>" +
+    "<p class='bp-season-note'>Plants-per-sq-ft counts follow the standard square-foot gardening spacing chart. “1 plant per 2 sq ft” means one plant needs two squares. Spacing varies by variety (bush vs. vining/trellised; bulb onions 9/sq ft vs. bunching 16/sq ft).</p>" +
     "<div class='bp-paywall' id='bpPaywall'></div>";
   var soil = $("soilSec");
   if (soil && soil.parentNode) soil.parentNode.insertBefore(sec, soil.nextSibling);
