@@ -11,7 +11,7 @@
 var STORE_KEY = "txGardenBeds";
 var UNLOCK_KEY = "txGardenUnlock";
 var UNLOCK_HASH = "ae9e6b5c67ded5b1a28a49d59460ad85f8ff6a5c0a27b22fffc51df357b847a4";
-var STRIPE_URL = "https://buy.stripe.com/4gMbJ15Kl8yq3Hi20XcIE00";
+var STRIPE_URL = "https://buy.stripe.com/aFafZhdcNdSKdhS5d9cIE02";
 var PRESETS = [[4, 4], [4, 8], [4, 12], [3, 6]];
 var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 
