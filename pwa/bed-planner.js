@@ -1,7 +1,9 @@
-/* Square-Foot Garden Bed Planner for the Texas Garden Planting Calendar PWA (v1.1.0).
+/* Square-Foot Garden Bed Planner for the Texas Garden Planting Calendar PWA (v1.3.1).
    Vanilla JS, no build step, works offline. Saves beds in localStorage ("txGardenBeds").
-   Plants-per-square counts are the standard square-foot-gardening spacing chart
-   (1, 4, 9 or 16 plants per 1 ft x 1 ft square; large vines take 2 squares).
+   Plants-per-square counts follow square-foot spacing, with onion, tomato, pepper,
+   squash, and cucumber aligned to Texas A&M AgriLife Extension spacing
+   (1, 4, 9 or 16 plants per 1 ft x 1 ft square; tomatoes take 2 squares;
+   squash takes 4 squares; 0.5 = 1 plant per 2 squares, 0.25 = 1 plant per 4 squares).
    Planting-season badges come from the app's AgriLife planting windows (window.TXPlant). */
 (function () {
 "use strict";
@@ -13,7 +15,7 @@ var STRIPE_URL = "https://buy.stripe.com/4gMbJ15Kl8yq3Hi20XcIE00";
 var PRESETS = [[4, 4], [4, 8], [4, 12], [3, 6]];
 var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 
-/* id, name, short label, icon, plants per square (0.5 = one plant per 2 squares), color, kind, note */
+/* id, name, short label, icon, plants per square (0.5 = one plant per 2 squares; 0.25 = one plant per 4 squares), color, kind, note */
 var PALETTE = [
   ["asparagus", "Asparagus", "Asparag.", "🌱", 1, "#7a9a5a", "veg", "Perennial crowns; give it a permanent spot."],
   ["beans-bush", "Beans, snap bush", "Bush bean", "🫘", 9, "#8fbf6a", "veg", "Sow seed 1 in. deep; no trellis needed."],
@@ -30,7 +32,7 @@ var PALETTE = [
   ["chard", "Swiss chard", "Chard", "🥬", 4, "#c0504d", "veg", "Cut outer leaves for a long harvest."],
   ["collards", "Collards", "Collards", "🥬", 1, "#3f7040", "veg", "One plant per sq ft."],
   ["corn", "Corn, sweet", "Corn", "🌽", 4, "#e3c04a", "veg", "Plant in a block, not a single row, for pollination."],
-  ["cucumber", "Cucumber", "Cucumber", "🥒", 2, "#5aa36b", "veg", "2 per sq ft on a trellis; sprawling vines take 1 plant per 2 sq ft."],
+  ["cucumber", "Cucumber", "Cucumber", "🥒", 1, "#5aa36b", "veg", "1–2 per sq ft on a trellis; sprawling vines take 1 plant per 2 sq ft."],
   ["eggplant", "Eggplant", "Eggplant", "🍆", 1, "#7a5a9a", "veg", "One transplant per sq ft."],
   ["garlic", "Garlic (cloves)", "Garlic", "🧄", 9, "#d8cbb0", "veg", "Plant cloves point up, about 2 in. deep."],
   ["kohlrabi", "Kohlrabi", "Kohlrabi", "🥬", 4, "#9fbf8a", "veg", "Harvest when bulbs are about 2–3 in."],
@@ -38,19 +40,19 @@ var PALETTE = [
   ["cantaloupe", "Cantaloupe (muskmelon)", "Melon", "🍈", 0.5, "#d8a85a", "veg", "Vines spread: 1 plant per 2 sq ft (or train on a trellis)."],
   ["mustard", "Mustard", "Mustard", "🥬", 9, "#7fae4a", "veg", "Cool-season greens; harvest young leaves."],
   ["okra", "Okra", "Okra", "🌿", 1, "#6b9a3a", "veg", "One plant per sq ft; warm soil."],
-  ["onion", "Onion", "Onion", "🧅", 16, "#c9a25a", "veg", "16 per sq ft for green/bunching onions; about 9 for big bulbs."],
+  ["onion", "Onion", "Onion", "🧅", 9, "#c9a25a", "veg", "9 per sq ft for big Texas bulb onions (16 per sq ft for green/bunching onions)."],
   ["parsley-v", "Parsley", "Parsley", "🌿", 4, "#4f9a4a", "veg", "Slow to sprout; keep seed bed moist."],
   ["peas", "Peas, English", "Peas", "🫛", 8, "#6fb35a", "veg", "Give peas a trellis or netting."],
   ["peas-south", "Peas, Southern", "S. peas", "🫛", 4, "#86a84a", "veg", "Bush types; warm soil."],
-  ["pepper", "Pepper", "Pepper", "🫑", 1, "#d0553a", "veg", "One transplant per sq ft."],
+  ["pepper", "Pepper", "Pepper", "🫑", 1, "#d0553a", "veg", "AgriLife spacing: 1 plant per 1–2 sq ft (~15 in apart)."],
   ["potato", "Potato, Irish", "Potato", "🥔", 4, "#b08a5a", "veg", "Hill soil as plants grow."],
   ["sweet-potato", "Potato, sweet (slips)", "Sw. potato", "🍠", 1, "#c4704a", "veg", "Vines spread; one slip per sq ft."],
   ["pumpkin", "Pumpkin", "Pumpkin", "🎃", 0.5, "#e08a2c", "veg", "Vines spread: 1 plant per 2 sq ft (or grow on a strong trellis)."],
   ["radish", "Radish", "Radish", "🔴", 16, "#d0465a", "veg", "Fast crop; sow a few squares every couple of weeks."],
   ["spinach", "Spinach", "Spinach", "🥬", 9, "#3f7a3a", "veg", "Cool-season; harvest outer leaves."],
-  ["squash-sum", "Squash, summer", "Sum. squash", "🥒", 0.5, "#d9c23c", "veg", "Bush plants are large: 1 plant per 2 sq ft."],
-  ["squash-win", "Squash, winter", "Win. squash", "🎃", 0.5, "#c99a3a", "veg", "Vines spread: 1 plant per 2 sq ft (or train on a trellis)."],
-  ["tomato", "Tomato", "Tomato", "🍅", 1, "#d0402c", "veg", "1 per sq ft with a cage or stake; sprawling plants take 2 sq ft."],
+  ["squash-sum", "Squash, summer", "Sum. squash", "🥒", 0.25, "#d9c23c", "veg", "AgriLife spacing: 1 plant per 4–9 sq ft; large bush plants."],
+  ["squash-win", "Squash, winter", "Win. squash", "🎃", 0.25, "#c99a3a", "veg", "AgriLife spacing: 1 plant per 4–9 sq ft (or train vines on a trellis)."],
+  ["tomato", "Tomato", "Tomato", "🍅", 0.5, "#d0402c", "veg", "AgriLife spacing: 1 plant per 2–4 sq ft (24 in–4 ft apart); caged or staked."],
   ["turnip-gr", "Turnip greens", "Turnip gr.", "🥬", 9, "#6fa04a", "veg", "Harvest greens young."],
   ["turnip-rt", "Turnip roots", "Turnip", "🥬", 9, "#9ab06a", "veg", "Thin for good roots."],
   ["watermelon", "Watermelon", "Watermel.", "🍉", 0.5, "#4f9a55", "veg", "Vines spread: 1 plant per 2 sq ft."],
@@ -84,17 +86,26 @@ var HERB_MONTHS = { basil: [3, 4], cilantro: [1, 2, 3, 4, 9, 10] };
 
 function $(id) { return document.getElementById(id); }
 function esc(t) { return String(t).replace(/[&<>"']/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]; }); }
-/* Clear wording: "9 plants per sq ft", "1 plant per sq ft", "1 plant per 2 sq ft". */
+/* Clear wording: "9 plants per sq ft", "1 plant per sq ft", "1 plant per 2 sq ft", "1 plant per 4 sq ft". */
 function perLabel(per) {
-  if (per === 0.5) return "1 plant per 2 sq ft";
+  if (per > 0 && per < 1) return "1 plant per " + Math.round(1 / per) + " sq ft";
   if (per === 1) return "1 plant per sq ft";
   return per + " plants per sq ft";
 }
 /* Short form for the small 1x1 ft grid cells (the legend under the grid says counts are plants per 1x1 ft square). */
 function perCellLabel(per) {
-  if (per === 0.5) return "1 per 2 sq ft";
+  if (per > 0 && per < 1) return "1 per " + Math.round(1 / per) + " sq ft";
   if (per === 1) return "1 plant";
   return per + " plants";
+}
+/* Whole plants/seeds only. Crops that span multiple squares round up so a leftover square still counts as one plant. */
+function plantsNeeded(per, n) {
+  if (!n) return 0;
+  var raw = n * per;
+  if (per > 0 && per < 1) return Math.max(1, Math.ceil(raw - 1e-9));
+  var rounded = Math.round(raw);
+  if (Math.abs(raw - rounded) < 1e-9) return rounded;
+  return Math.round(raw);
 }
 function uid() { return "b" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 function clamp(n, lo, hi) { n = Math.round(+n || lo); return Math.max(lo, Math.min(hi, n)); }
@@ -321,7 +332,7 @@ function renderSummary() {
   var totalPlants = 0;
   order.forEach(function (id) {
     var c = BY_ID[id], n = counts[id];
-    var plants = c.per === 0.5 ? Math.ceil(n / 2) : n * c.per;
+    var plants = plantsNeeded(c.per, n);
     totalPlants += plants;
     var s = inSeason(id);
     var tr = document.createElement("tr");
@@ -454,7 +465,7 @@ function buildSection() {
       "<p class='bp-selected' id='bpSelected' aria-live='polite'></p>" +
     "</div>" +
     "<div class='bp-grid-scroll' id='bpGridScroll'><div class='bp-grid' id='bpGrid' role='grid'></div></div>" +
-    "<p class='bp-season-note bp-grid-legend' id='bpGridLegend'>Counts in each square show plants per 1×1 ft square (“1 per 2 sq ft” = 1 plant needs 2 squares).</p>" +
+    "<p class='bp-season-note bp-grid-legend' id='bpGridLegend'>Counts in each square show plants per 1×1 ft square (“1 per 2 sq ft” = 1 plant needs 2 squares; “1 per 4 sq ft” = 1 plant needs 4 squares).</p>" +
     "<div class='bp-tools'>" +
       "<button type='button' class='bp-btn' id='bpErase' aria-pressed='false'>⌫ Erase</button>" +
       "<button type='button' class='bp-btn' id='bpUndo'>↶ Undo</button>" +
@@ -464,7 +475,7 @@ function buildSection() {
     "<h3>Planting summary</h3>" +
     "<div class='table-wrap bp-summary-wrap'><table class='bp-summary'><thead><tr><th>Crop</th><th class='num'>Squares used</th><th class='num'>Plants per sq ft</th><th class='num'>Plants / seeds needed</th><th>Spacing &amp; planting note</th></tr></thead><tbody id='bpSummaryBody'></tbody></table></div>" +
     "<p class='bp-totals' id='bpTotals'></p>" +
-    "<p class='bp-season-note'>Plants-per-sq-ft counts follow the standard square-foot gardening spacing chart. “1 plant per 2 sq ft” means one plant needs two squares. Spacing varies by variety (bush vs. vining/trellised; bulb onions 9/sq ft vs. bunching 16/sq ft).</p>" +
+    "<p class='bp-season-note'>Plants-per-sq-ft counts follow square-foot spacing, with onion, tomato, pepper, squash, and cucumber aligned to Texas A&amp;M AgriLife Extension spacing. “1 plant per 2 sq ft” means one plant needs two squares; “1 plant per 4 sq ft” means one plant needs four squares. Spacing varies by variety (bush vs. vining/trellised; bulb onions 9/sq ft vs. bunching 16/sq ft).</p>" +
     "<div class='bp-paywall' id='bpPaywall'></div>";
   var soil = $("soilSec");
   if (soil && soil.parentNode) soil.parentNode.insertBefore(sec, soil.nextSibling);
