@@ -2,14 +2,16 @@
    All paths are relative to this file, so the same worker works at a GitHub Pages
    subpath (e.g. /tx-planting-calender/pwa/), at a domain root, and inside Capacitor. */
 "use strict";
-var VERSION = "v1.0.0";
+var VERSION = "v1.1.0";
 var CACHE = "tx-garden-pwa-" + VERSION;
 var PRECACHE = [
   "./",
   "./index.html",
   "./styles.css",
+  "./bed-planner.css",
   "./app.js",
   "./pwa-install.js",
+  "./bed-planner.js",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
