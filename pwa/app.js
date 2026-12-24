@@ -904,7 +904,7 @@ function calcHarvest() {
 /* ---- Paywall: one-time $9.99 unlock via Stripe Payment Link. No backend: the code is checked
    against a SHA-256 hash and the unlock is remembered in localStorage on this device. ---- */
 var UNLOCK_HASH = "ae9e6b5c67ded5b1a28a49d59460ad85f8ff6a5c0a27b22fffc51df357b847a4";
-var STRIPE_URL = "https://buy.stripe.com/4gMbJ15Kl8yq3Hi20XcIE00";
+var STRIPE_URL = "https://buy.stripe.com/aFafZhdcNdSKdhS5d9cIE02";
 var UNLOCK_KEY = "txGardenUnlock";
 var unlocked = false;
 try { unlocked = localStorage.getItem(UNLOCK_KEY) === UNLOCK_HASH; } catch (e) {}
