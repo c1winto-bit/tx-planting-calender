@@ -490,6 +490,7 @@ function render() {
     frostCell("Last spring frost", region.lastFrost) +
     frostCell("First fall frost", region.firstFrost);
   el("frostNote").textContent = region.note;
+  if (window.TXUsdaZones && window.TXUsdaZones.afterRender) window.TXUsdaZones.afterRender();
 
   el("monthTitle").textContent = unlocked ? ("Plant in " + MONTHS[month - 1] + " for a household of " + people) : ("Plant in " + MONTHS[month - 1]);
   el("amtHead").textContent = unlocked ? ("Amount for " + people + (people === 1 ? " person" : " people")) : "Amount for your household 🔒";
