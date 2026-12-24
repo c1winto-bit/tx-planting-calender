@@ -27,19 +27,19 @@ var REGIONS = {
   },
   III: {
     id: "III",
-    label: "Region III — North & Central Texas (Dallas, Waco, Austin, Bryan)",
-    cities: "Dallas, Waco, Austin, and Bryan / College Station",
+    label: "Region III — North & Central Texas (Dallas, Waco, Austin, Houston, San Antonio, Bryan)",
+    cities: "Dallas, Waco, Austin, Houston, San Antonio, and Bryan / College Station",
     usda: "USDA Zone 8",
     minTemp: "10 to 20°F",
     janLow: "About 42°F (Austin)",
     lastFrost: "About March 1 to March 16 on the statewide map (Austin and Waco nearer March 1)",
     firstFrost: "About November 16 to December 1",
-    note: "Statewide isolines are from EHT-077 Figures 1 and 2. Travis County AgriLife also publishes 10-year station averages (January 2025): Camp Mabry last frost Feb 20 / first frost Dec 1; Austin-Bergstrom Mar 5 / Nov 13; Austin Great Hills Feb 25 / Nov 27. Local stations can differ from the statewide map. The Region III / IV line runs through Central Texas — Austin is III, Houston is IV. Enter your own frost dates if you have them."
+    note: "Statewide isolines are from EHT-077 Figures 1 and 2. Travis County AgriLife also publishes 10-year station averages (January 2025): Camp Mabry last frost Feb 20 / first frost Dec 1; Austin-Bergstrom Mar 5 / Nov 13; Austin Great Hills Feb 25 / Nov 27. Local stations can differ from the statewide map. The Region III / IV line runs through Central Texas — Houston is III. Enter your own frost dates if you have them."
   },
   IV: {
     id: "IV",
-    label: "Region IV — Gulf Coast & South Texas (San Antonio, Houston, Corpus Christi, Laredo)",
-    cities: "San Antonio, Houston, Corpus Christi, and Laredo",
+    label: "Region IV — Gulf Coast & South Texas (Corpus Christi, Laredo)",
+    cities: "Corpus Christi and Laredo",
     usda: "USDA Zone 9A",
     minTemp: "20 to 25°F",
     janLow: "About 41°F (San Antonio) to 46°F (Houston)",
