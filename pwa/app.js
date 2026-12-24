@@ -901,7 +901,7 @@ function calcHarvest() {
   else { warn.style.color = "#6b5a3a"; warn.textContent = "No regional planting window for this crop. If AgriLife times it from your frost dates, enter them above."; box.appendChild(warn); }
 }
 
-/* ---- Paywall: one-time $7.99 unlock via Stripe Payment Link. No backend: the code is checked
+/* ---- Paywall: one-time $9.99 unlock via Stripe Payment Link. No backend: the code is checked
    against a SHA-256 hash and the unlock is remembered in localStorage on this device. ---- */
 var UNLOCK_HASH = "ae9e6b5c67ded5b1a28a49d59460ad85f8ff6a5c0a27b22fffc51df357b847a4";
 var STRIPE_URL = "https://buy.stripe.com/4gMbJ15Kl8yq3Hi20XcIE00";
@@ -1001,7 +1001,7 @@ function makePaywall() {
   var box = document.createElement("div");
   box.className = "paywall";
   box.innerHTML =
-    "<h3>Unlock the full Texas Garden Planner, $7.99, one time</h3>" +
+    "<h3>Unlock the full Texas Garden Planner, $9.99, one time</h3>" +
     "<p>Plan exactly how much to grow for your family, see the complete month-by-month guide you can print, and get 15 fruits and fruit trees with Texas A&amp;M planting times for your region. No subscription, and it’s yours on this device for good.</p>" +
     "<div class='pw-actions'>" +
       "<a class='pw-btn primary' href='" + STRIPE_URL + "'>Unlock now</a>" +

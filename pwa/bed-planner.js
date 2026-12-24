@@ -84,7 +84,18 @@ var HERB_MONTHS = { basil: [3, 4], cilantro: [1, 2, 3, 4, 9, 10] };
 
 function $(id) { return document.getElementById(id); }
 function esc(t) { return String(t).replace(/[&<>"']/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]; }); }
-function perLabel(per) { return per === 0.5 ? "1/2 sq" : per + "/sq"; }
+/* Clear wording: "9 plants per sq ft", "1 plant per sq ft", "1 plant per 2 sq ft". */
+function perLabel(per) {
+  if (per === 0.5) return "1 plant per 2 sq ft";
+  if (per === 1) return "1 plant per sq ft";
+  return per + " plants per sq ft";
+}
+/* Short form for the small 1x1 ft grid cells (the legend under the grid says counts are plants per 1x1 ft square). */
+function perCellLabel(per) {
+  if (per === 0.5) return "1 per 2 sq ft";
+  if (per === 1) return "1 plant";
+  return per + " plants";
+}
 function uid() { return "b" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 function clamp(n, lo, hi) { n = Math.round(+n || lo); return Math.max(lo, Math.min(hi, n)); }
 
@@ -205,7 +216,7 @@ function renderSize() {
   else {
     note.hidden = false;
     note.innerHTML = (lockedView ? "This extra bed is saved, but viewing and editing more than one bed is part of the full unlock. " : "") +
-      "🔒 The starter 4×4 bed is free. Larger and custom bed sizes, multiple saved beds, and Print / Save PDF are in the <a href='#bpPaywall'>full unlock ($7.99)</a>.";
+      "🔒 The starter 4×4 bed is free. Larger and custom bed sizes, multiple saved beds, and Print / Save PDF are in the <a href='#bpPaywall'>full unlock ($9.99)</a>.";
   }
 }
 
@@ -277,9 +288,9 @@ function renderGrid() {
       btn.setAttribute("data-i", String(i));
       if (crop) {
         btn.style.setProperty("--bp-tint", crop.color + "66");
-        btn.innerHTML = "<span class='bp-ico' aria-hidden='true'>" + crop.icon + "</span><span class='bp-lbl'>" + esc(crop.short) + "</span><span class='bp-cnt'>" + perLabel(crop.per) + "</span>";
+        btn.innerHTML = "<span class='bp-ico' aria-hidden='true'>" + crop.icon + "</span><span class='bp-lbl'>" + esc(crop.short) + "</span><span class='bp-cnt'>" + perCellLabel(crop.per) + "</span>";
       }
-      btn.setAttribute("aria-label", "Row " + (r + 1) + ", column " + (c + 1) + ": " + (crop ? crop.name : "empty"));
+      btn.setAttribute("aria-label", "Row " + (r + 1) + ", column " + (c + 1) + ": " + (crop ? crop.name + ", " + perLabel(crop.per) : "empty"));
       if (lockedView) btn.disabled = true;
       grid.appendChild(btn);
     }
@@ -316,7 +327,7 @@ function renderSummary() {
     var tr = document.createElement("tr");
     tr.innerHTML = "<td class='bp-name'><span class='bp-dot' style='background:" + c.color + "88'></span>" + c.icon + " " + esc(c.name) + (s === true ? " <span class='bp-season' style='font-size:.66rem;background:var(--green);color:#fff;border-radius:999px;padding:1px 6px;font-family:Segoe UI,system-ui,sans-serif;font-weight:700'>In season</span>" : "") + "</td>" +
       "<td class='num' data-label='Squares used'>" + n + "</td>" +
-      "<td class='num' data-label='Plants per square'>" + (c.per === 0.5 ? "1 per 2 sq" : c.per) + "</td>" +
+      "<td class='num' data-label='Plants per sq ft'>" + perLabel(c.per) + "</td>" +
       "<td class='num' data-label='Plants / seeds needed'>" + plants + "</td>" +
       "<td data-label='Spacing & planting note'>" + esc(c.note) + "</td>";
     body.appendChild(tr);
@@ -331,7 +342,7 @@ function renderPaywall() {
   var slot = $("bpPaywall");
   if (isUnlocked()) { slot.innerHTML = ""; return; }
   if (slot.firstChild) return;
-  slot.innerHTML = "<div class='paywall'><h3>Unlock bigger beds, more beds, and printing, $7.99, one time</h3>" +
+  slot.innerHTML = "<div class='paywall'><h3>Unlock bigger beds, more beds, and printing, $9.99, one time</h3>" +
     "<p>The starter 4×4 bed is free. The full unlock adds 4×8, 4×12, 3×6 and custom bed sizes, as many saved beds as you like, and Print / Save PDF, along with the household planner, fruit guide, harvest estimates and year-round guide.</p>" +
     "<div class='pw-actions'><a class='pw-btn primary' href='" + STRIPE_URL + "'>Unlock now</a>" +
     "<button type='button' class='pw-btn secondary bp-have'>I already have a code</button></div>" +
@@ -443,6 +454,7 @@ function buildSection() {
       "<p class='bp-selected' id='bpSelected' aria-live='polite'></p>" +
     "</div>" +
     "<div class='bp-grid-scroll' id='bpGridScroll'><div class='bp-grid' id='bpGrid' role='grid'></div></div>" +
+    "<p class='bp-season-note bp-grid-legend' id='bpGridLegend'>Counts in each square show plants per 1×1 ft square (“1 per 2 sq ft” = 1 plant needs 2 squares).</p>" +
     "<div class='bp-tools'>" +
       "<button type='button' class='bp-btn' id='bpErase' aria-pressed='false'>⌫ Erase</button>" +
       "<button type='button' class='bp-btn' id='bpUndo'>↶ Undo</button>" +
@@ -450,9 +462,9 @@ function buildSection() {
       "<button type='button' class='bp-btn primary' id='bpPrint'>🖨 Print / Save PDF</button>" +
     "</div>" +
     "<h3>Planting summary</h3>" +
-    "<div class='table-wrap bp-summary-wrap'><table class='bp-summary'><thead><tr><th>Crop</th><th class='num'>Squares used</th><th class='num'>Plants per square</th><th class='num'>Plants / seeds needed</th><th>Spacing &amp; planting note</th></tr></thead><tbody id='bpSummaryBody'></tbody></table></div>" +
+    "<div class='table-wrap bp-summary-wrap'><table class='bp-summary'><thead><tr><th>Crop</th><th class='num'>Squares used</th><th class='num'>Plants per sq ft</th><th class='num'>Plants / seeds needed</th><th>Spacing &amp; planting note</th></tr></thead><tbody id='bpSummaryBody'></tbody></table></div>" +
     "<p class='bp-totals' id='bpTotals'></p>" +
-    "<p class='bp-season-note'>Plants-per-square counts follow the standard square-foot gardening spacing chart. “1/2 sq” means one plant needs two squares.</p>" +
+    "<p class='bp-season-note'>Plants-per-sq-ft counts follow the standard square-foot gardening spacing chart. “1 plant per 2 sq ft” means one plant needs two squares.</p>" +
     "<div class='bp-paywall' id='bpPaywall'></div>";
   var soil = $("soilSec");
   if (soil && soil.parentNode) soil.parentNode.insertBefore(sec, soil.nextSibling);
